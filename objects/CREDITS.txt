@@ -1,0 +1,5 @@
+﻿# Asset credits (project_pg)
+
+- LearnOpenGL backpack / rock / planet: Joey de Vries LearnOpenGL resources
+- Nanosuit, ground, cube, farmhouse, stall, teapot: CGIS laboratory resources
+- FarmhouseTexture.jpg / stall_texture.png: Laboratory 6 textures folder
