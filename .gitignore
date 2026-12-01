@@ -1,7 +1,5 @@
 build/
 _downloads/
 *.exe
-*.obj
-!objects/**/*.obj
 .DS_Store
 *.log
