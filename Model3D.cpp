@@ -1,5 +1,7 @@
 #include "Model3D.hpp"
 
+#include <map>
+
 namespace gps {
 
 	void Model3D::LoadModel(std::string fileName) {
@@ -46,107 +48,85 @@ namespace gps {
 		std::cout << "# of shapes    : " << shapes.size() << std::endl;
 		std::cout << "# of materials : " << materials.size() << std::endl;
 
-		// Loop over shapes
+		// Loop over shapes; split each shape into one mesh per material
+		// so multi-material trees/props keep bark vs foliage textures.
 		for (size_t s = 0; s < shapes.size(); s++) {
+			const tinyobj::mesh_t& shapeMesh = shapes[s].mesh;
+			std::map<int, std::vector<size_t>> facesByMaterial;
 
-			std::vector<gps::Vertex> vertices;
-			std::vector<GLuint> indices;
-			std::vector<gps::Texture> textures;
-
-			// Loop over faces(polygon)
 			size_t index_offset = 0;
-			for (size_t f = 0; f < shapes[s].mesh.num_face_vertices.size(); f++) {
-
-				int fv = shapes[s].mesh.num_face_vertices[f];
-
-				//gps::Texture currentTexture = LoadTexture("index1.png", "ambientTexture");
-				//textures.push_back(currentTexture);
-
-				// Loop over vertices in the face.
-				for (size_t v = 0; v < fv; v++) {
-
-					// access to vertex
-					tinyobj::index_t idx = shapes[s].mesh.indices[index_offset + v];
-
-					float vx = attrib.vertices[3 * idx.vertex_index + 0];
-					float vy = attrib.vertices[3 * idx.vertex_index + 1];
-					float vz = attrib.vertices[3 * idx.vertex_index + 2];
-					float nx = attrib.normals[3 * idx.normal_index + 0];
-					float ny = attrib.normals[3 * idx.normal_index + 1];
-					float nz = attrib.normals[3 * idx.normal_index + 2];
-					float tx = 0.0f;
-					float ty = 0.0f;
-
-					if (idx.texcoord_index != -1) {
-
-						tx = attrib.texcoords[2 * idx.texcoord_index + 0];
-						ty = attrib.texcoords[2 * idx.texcoord_index + 1];
-					}
-
-					glm::vec3 vertexPosition(vx, vy, vz);
-					glm::vec3 vertexNormal(nx, ny, nz);
-					glm::vec2 vertexTexCoords(tx, ty);
-
-					gps::Vertex currentVertex;
-					currentVertex.Position = vertexPosition;
-					currentVertex.Normal = vertexNormal;
-					currentVertex.TexCoords = vertexTexCoords;
-
-					vertices.push_back(currentVertex);
-
-					indices.push_back((GLuint)(index_offset + v));
+			for (size_t f = 0; f < shapeMesh.num_face_vertices.size(); f++) {
+				int mid = -1;
+				if (f < shapeMesh.material_ids.size()) {
+					mid = shapeMesh.material_ids[f];
 				}
-
-				index_offset += fv;
+				facesByMaterial[mid].push_back(f);
+				index_offset += shapeMesh.num_face_vertices[f];
 			}
 
-			// get material id
-			// Only try to read materials if the .mtl file is present
-			size_t a = shapes[s].mesh.material_ids.size();
+			for (const auto& entry : facesByMaterial) {
+				materialId = entry.first;
+				std::vector<gps::Vertex> vertices;
+				std::vector<GLuint> indices;
+				std::vector<gps::Texture> textures;
 
-			if (a > 0 && materials.size()>0) {
+				for (size_t f : entry.second) {
+					size_t faceIndexOffset = 0;
+					for (size_t i = 0; i < f; i++) {
+						faceIndexOffset += shapeMesh.num_face_vertices[i];
+					}
 
-				materialId = shapes[s].mesh.material_ids[0];
-				if (materialId != -1) {
+					int fv = shapeMesh.num_face_vertices[f];
+					for (size_t v = 0; v < fv; v++) {
+						tinyobj::index_t idx = shapeMesh.indices[faceIndexOffset + v];
 
-					gps::Material currentMaterial;
-					currentMaterial.ambient = glm::vec3(materials[materialId].ambient[0], materials[materialId].ambient[1], materials[materialId].ambient[2]);
-					currentMaterial.diffuse = glm::vec3(materials[materialId].diffuse[0], materials[materialId].diffuse[1], materials[materialId].diffuse[2]);
-					currentMaterial.specular = glm::vec3(materials[materialId].specular[0], materials[materialId].specular[1], materials[materialId].specular[2]);
+						float vx = attrib.vertices[3 * idx.vertex_index + 0];
+						float vy = attrib.vertices[3 * idx.vertex_index + 1];
+						float vz = attrib.vertices[3 * idx.vertex_index + 2];
+						float nx = 0.0f, ny = 1.0f, nz = 0.0f;
+						if (idx.normal_index >= 0) {
+							nx = attrib.normals[3 * idx.normal_index + 0];
+							ny = attrib.normals[3 * idx.normal_index + 1];
+							nz = attrib.normals[3 * idx.normal_index + 2];
+						}
+						float tx = 0.0f;
+						float ty = 0.0f;
+						if (idx.texcoord_index >= 0) {
+							tx = attrib.texcoords[2 * idx.texcoord_index + 0];
+							ty = attrib.texcoords[2 * idx.texcoord_index + 1];
+						}
 
-					//ambient texture
+						gps::Vertex currentVertex;
+						currentVertex.Position = glm::vec3(vx, vy, vz);
+						currentVertex.Normal = glm::vec3(nx, ny, nz);
+						currentVertex.TexCoords = glm::vec2(tx, ty);
+
+						indices.push_back((GLuint)vertices.size());
+						vertices.push_back(currentVertex);
+					}
+				}
+
+				if (materialId != -1 && materials.size() > 0 && (size_t)materialId < materials.size()) {
 					std::string ambientTexturePath = materials[materialId].ambient_texname;
-
 					if (!ambientTexturePath.empty()) {
-
-						gps::Texture currentTexture;
-						currentTexture = LoadTexture(basePath + ambientTexturePath, "ambientTexture");
-						textures.push_back(currentTexture);
+						textures.push_back(LoadTexture(basePath + ambientTexturePath, "ambientTexture"));
 					}
 
-					//diffuse texture
 					std::string diffuseTexturePath = materials[materialId].diffuse_texname;
-
 					if (!diffuseTexturePath.empty()) {
-
-						gps::Texture currentTexture;
-						currentTexture = LoadTexture(basePath + diffuseTexturePath, "diffuseTexture");
-						textures.push_back(currentTexture);
+						textures.push_back(LoadTexture(basePath + diffuseTexturePath, "diffuseTexture"));
 					}
 
-					//specular texture
 					std::string specularTexturePath = materials[materialId].specular_texname;
-
 					if (!specularTexturePath.empty()) {
-
-						gps::Texture currentTexture;
-						currentTexture = LoadTexture(basePath + specularTexturePath, "specularTexture");
-						textures.push_back(currentTexture);
+						textures.push_back(LoadTexture(basePath + specularTexturePath, "specularTexture"));
 					}
 				}
-			}
 
-			meshes.push_back(gps::Mesh(vertices, indices, textures));
+				if (!vertices.empty()) {
+					meshes.push_back(gps::Mesh(vertices, indices, textures));
+				}
+			}
 		}
 	}
 

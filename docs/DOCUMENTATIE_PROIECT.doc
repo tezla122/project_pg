@@ -1,0 +1,624 @@
+{\rtf1\ansi\deff3\adeflang1025
+{\fonttbl{\f0\froman\fprq2\fcharset0 Times New Roman;}{\f1\froman\fprq2\fcharset2 Symbol;}{\f2\fswiss\fprq2\fcharset0 Arial;}{\f3\froman\fprq2\fcharset0 Liberation Serif{\*\falt Times New Roman};}{\f4\fswiss\fprq2\fcharset0 Liberation Sans{\*\falt Arial};}{\f5\froman\fprq2\fcharset0 Times New Roman;}{\f6\fnil\fprq2\fcharset0 Noto Sans CJK SC;}{\f7\fnil\fprq2\fcharset0 Liberation Sans{\*\falt Arial};}{\f8\fswiss\fprq0\fcharset128 Liberation Sans{\*\falt Arial};}}
+{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;\red255\green255\blue0;\red255\green255\blue255;\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;}
+{\stylesheet{\s0\snext0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033 Normal;}
+{\s15\sbasedon0\snext16\sb240\sa120\keepn\rtlch\af7\afs28\ltrch\hich\af4\afs28\dbch\af6\loch\f4\fs28 Heading;}
+{\s16\sbasedon0\snext16\sl276\slmult1\sb0\sa140 Body Text;}
+{\s17\sbasedon16\snext17\rtlch\af8\ltrch List;}
+{\s18\sbasedon0\snext18\sb120\sa120\noline\rtlch\af8\afs24\ai\ltrch\fs24\i caption;}
+{\s19\sbasedon0\snext19\noline\rtlch\af8\ltrch Index;}
+}{\*\listtable{\list\listtemplateid1
+{\listlevel\levelnfc255\leveljc0\levelstartat1\levelfollow2{\leveltext \'00;}{\levelnumbers;}\fi0\li0}
+{\listlevel\levelnfc255\leveljc0\levelstartat1\levelfollow2{\leveltext \'00;}{\levelnumbers;}\fi0\li0}
+{\listlevel\levelnfc255\leveljc0\levelstartat1\levelfollow2{\leveltext \'00;}{\levelnumbers;}\fi0\li0}
+{\listlevel\levelnfc255\leveljc0\levelstartat1\levelfollow2{\leveltext \'00;}{\levelnumbers;}\fi0\li0}
+{\listlevel\levelnfc255\leveljc0\levelstartat1\levelfollow2{\leveltext \'00;}{\levelnumbers;}\fi0\li0}
+{\listlevel\levelnfc255\leveljc0\levelstartat1\levelfollow2{\leveltext \'00;}{\levelnumbers;}\fi0\li0}
+{\listlevel\levelnfc255\leveljc0\levelstartat1\levelfollow2{\leveltext \'00;}{\levelnumbers;}\fi0\li0}
+{\listlevel\levelnfc255\leveljc0\levelstartat1\levelfollow2{\leveltext \'00;}{\levelnumbers;}\fi0\li0}
+{\listlevel\levelnfc255\leveljc0\levelstartat1\levelfollow2{\leveltext \'00;}{\levelnumbers;}\fi0\li0}\listid1}
+}{\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}}{\*\generator LibreOffice/26.8.0.3$Linux_X86_64 LibreOffice_project/680$Build-3}{\info{\creatim\yr0\mo0\dy0\hr0\min0}{\revtim\yr2026\mo12\dy6\hr19\min11}{\printim\yr0\mo0\dy0\hr0\min0}}{\*\userprops}\deftab720
+\hyphauto1\viewscale100\formshade\paperh16838\paperw11906\margl1418\margr1418\margt1134\margb1134\sectd\sbknone\sftnnar\saftnnrlc\sectunlocked1\pgwsxn11906\pghsxn16838\marglsxn1418\margrsxn1418\margtsxn1134\margbsxn1134\ftnbj\ftnstart1\ftnrstcont\ftnnar\fet\aftnrstcont\aftnstart1\aftnnrlc
+{\*\ftnsep\chftnsep}\pgndec\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb240\sa120\ltrpar{\f5\fs36\b
+Documentatie proiect SPG \u8212\'97 Cabana in padure (Cottage in the Woods)}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+Proiect: project_pg}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+Tehnologii: OpenGL 4.1, GLFW, GLEW, GLM}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+Repository: https://github.com/tezla122/project_pg}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb240\sa120\ltrpar{\f5\fs28\b
+1. Cuprins}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+1. Cuprins}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+2. Prezentarea temei}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+3. Scenariul}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+\u8198\'20 \u8198\'20 \u8198\'20 }{\f5\fs24\b0
+3.1. Descrierea scenei si a obiectelor}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+\u8198\'20 \u8198\'20 \u8198\'20 }{\f5\fs24\b0
+3.2. Functionalitati}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+4. Detalii de implementare}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+\u8198\'20 \u8198\'20 \u8198\'20 }{\f5\fs24\b0
+4.1. Functii si algoritmi}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+\u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 }{\f5\fs24\b0
+4.1.1. Solutii posibile}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+\u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 }{\f5\fs24\b0
+4.1.2. Motivarea abordarii alese}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+\u8198\'20 \u8198\'20 \u8198\'20 }{\f5\fs24\b0
+4.2. Modelul grafic}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+\u8198\'20 \u8198\'20 \u8198\'20 }{\f5\fs24\b0
+4.3. Structuri de date}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+\u8198\'20 \u8198\'20 \u8198\'20 }{\f5\fs24\b0
+4.4. Ierarhia de clase}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+5. Prezentarea interfetei grafice utilizator / manual de utilizare}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+6. Concluzii si dezvoltari ulterioare}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+7. Referinte}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb240\sa120\ltrpar{\f5\fs28\b
+2. Prezentarea temei}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+Scopul proiectului este realizarea unei prezentari fotorealiste a unei scene 3D interactive, folosind librariile prezentate la laborator }
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+Utilizatorul controleaza scena prin tastatura si maus: poate naviga cu o camera bazata pe unghiuri Euler, poate transforma obiectul principal (ceainicul) si poate comuta intre mai multe moduri de vizualizare si efecte (ceata, umbre, tipuri de lumina).}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+Tema aleasa \u8212\'97 o cabana intr-o poiana din padure \u8212\'97 permite demonstrare}{\f5\fs24\b0
+a}{\f5\fs24\b0
+ a urmatoarelor elemente din barem:}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\b0
+\u8226\'95}{\f5\fs24\b0
+\tab vizualizare cu scalare, translatare, rotatie si miscare a camerei;}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\b0
+\u8226\'95}{\f5\fs24\b0
+\tab cel putin doua tipuri de surse de lumina (directionala, punctiforma, spot);}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\b0
+\u8226\'95}{\f5\fs24\b0
+\tab moduri solid / wireframe / poligonal / smooth;}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\b0
+\u8226\'95}{\f5\fs24\b0
+\tab mapare de texturi si materiale;}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\b0
+\u8226\'95}{\f5\fs24\b0
+\tab generare de umbre (shadow mapping);}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\b0
+\u8226\'95}{\f5\fs24\b0
+\tab animarea unor componente (}{\f5\fs24\b0
+vantul in }{\f5\fs24\b0
+copaci, ciupercile);}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\b0
+\u8226\'95}{\f5\fs24\b0
+\tab efecte de atmosfera (ceata) si detectie simpla de coliziuni;}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb240\sa120\ltrpar{\f5\fs28\b
+3. Scenariul}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb200\sa80\ltrpar{\f5\fs24\b
+3.1. Descrierea scenei si a obiectelor}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+Scena reprezinta o poiana / platforma pe care se afla o cabana, un ceainic interac}{\f5\fs24\b0
+tiv }{\f5\fs24\b0
+, elemente de padure (copaci, tufe, busteni, pietre, ciuperci) si marcaje vizuale pentru lumini. Iluminarea combina un soare directional (cu umbre), o lampa punctiforma calda langa usa cabanei si o lanterna spot atasata camerei.}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+Obiectele principale din scena sunt:}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\b0
+\u8226\'95}{\f5\fs24\b0
+\tab Ground \u8212\'97 platforma / solul poienii; model de laborator, scalat pe XZ.}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\b0
+\u8226\'95}{\f5\fs24\b0
+\tab Teapot \u8212\'97 obiectul principal, transformabil de utilizator (rotatie, scalare, translatare); texturi diffuse / specular.}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\b0
+\u8226\'95}{\f5\fs24\b0
+\tab Cottage \u8212\'97 cabana in centrul poienii; model + texturi din resursele scenei.}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\b0
+\u8226\'95}{\f5\fs24\b0
+\tab Copaci (pine tall / medium / small, birch, round tree, dead tree) \u8212\'97 inel de instante in jurul poienii, cu animatie usoara de vant.}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\b0
+\u8226\'95}{\f5\fs24\b0
+\tab Bush, stump, log, mossy rock, rock large, mushrooms \u8212\'97 props de padure pentru atmosfera.}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\b0
+\u8226\'95}{\f5\fs24\b0
+\tab Light cubes \u8212\'97 cuburi-marcaj pentru soare si pentru lumina punctiforma (vizualizare pozitie sursa).}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\b0
+\u8226\'95}{\f5\fs24\b0
+\tab Screen quad \u8212\'97 dreptunghi fullscreen }{\f5\fs24\b0
+( pentru depth map)}{\f5\fs24\b0
+.}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+Toate obiectele afisate folosesc texturi reale (nu doar culori solide), pentru a respecta cerinta de mapare a texturilor si de calitate vizuala .}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb200\sa80\ltrpar{\f5\fs24\b
+3.2. Functionalitati}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+1. Camera \u8212\'97 miscare WASD pe plan orizontal + Space/Ctrl pentru sus/jos; privire cu mausul (yaw/pitch Euler); matrice view prin lookAt.}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+2. Transformari pe ceainic \u8212\'97 rotatie (Q/E), scalare (R/F), translatare (sage\u539\'3fi); modelul se construieste ca M = T * R * S .}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+3. Lumini:}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+\u8198\'20 \u8198\'20 \u8198\'20 }{\f5\fs24\b0
+- directionala (soare), rotita cu J/L si cu drift automat pentru prezentare;}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+\u8198\'20 \u8198\'20 \u8198\'20 }{\f5\fs24\b0
+- punctiforma cu atenuare patratica, pozitionata ca lampa de veranda;}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+\u8198\'20 \u8198\'20 \u8198\'20 }{\f5\fs24\b0
+- spot (flashlight) pe camera, con cu cos al unghiurilor interior/exterior .}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+4. Umbre \u8212\'97 shadow mapping pe doua pase (depth map + scena), ca in laboratorul de umbre.}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+5. Moduri de randare \u8212\'97 solid, wireframe, poligonal (flat), smooth.}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+6. Ceata \u8212\'97 amestec exponential cu culoarea atmosferei, in functie de distanta in eye space.}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+7. Animatie \u8212\'97 balansul copacilor (sway pe Z) si bob vertical pentru ciuperci, pe baza lui animTime.}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+8. Coliziuni \u8212\'97 camera deasupra solului, in limitele platformei, plus AABB fata de cabana.}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\b0
+9. Debug umbre \u8212\'97 tasta M afiseaza depth map-ul pe un screen quad.}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb240\sa120\ltrpar{\f5\fs28\b
+4. Detalii de implementare}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb200\sa80\ltrpar{\f5\fs24\b
+4.1. Functii si algoritmi}
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\b0
+
+{\hich\af5\afs24\ab0\dbch\afs24\ab0\loch\f5\fs24\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb160\sa60\ltrpar{\f5\fs24\i\b
+4.1.1. Solutii posibile}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Pentru cateva probleme centrale ale proiectului exista mai multe variante cunoscute in literatura / curs:}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Orientarea camerei: quaternioni; matrice look-at directa; unghiuri Euler (yaw/pitch).}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Iluminare: Gouraud pe vertex; Phong per-fragment; modele PBR.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Surse de lumina: doar directionala; directionala + punct; directionala + punct + spot.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Umbre: plan shadow (proiectie); shadow volumes; shadow mapping.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Flat vs smooth: qualifier flat in GLSL; normale reconstruite din dFdx / dFdy pe fragment.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Coliziuni: Separating Axis Theorem; mesh precis; AABB + plan sol (simplu).}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb160\sa60\ltrpar{\f5\fs24\i\b
+4.1.2. Motivarea abordarii alese}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+1. Camera Euler R = Ry(yaw) * Rx(pitch), aplicata pe vectorul forward implicit (0, 0, -1). Este tipul de transformare geometrica studiata la curs si evita introducerea quaternionilor. Miscare WASD pe planul XZ (front.y = 0) ca utilizatorul sa nu zboare odata cu privirea.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+2. Phong per-fragment  ofera highlight-uri mai corecte decat Gouraud si este deja in shaderele de laborator.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+3. Trei tipuri de lumina  acopera baremul (globala, locala, spot) cu formule clasice de atenuare 1/(Kc + Kl*d + Kq*d^2) si con spot.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+4. Shadow mapping  reutilizeaza pipeline-ul din laboratorul de umbre (FBO depth, lightSpaceTrMatrix, comparare adancime), fara complexitatea umbrelor omnidirectionale. Parametrii ortho si distanta luminii sunt adaptati pentru scena mare (cabana + padure).}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+5. Flat shading prin dFdx/dFdy  permite modul poligonal fara a schimba mesh-ul sau a folosi qualifier flat pe normale interpolate.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+6. AABB pe cabana suficient pentru demonstratie, cost computational neglijabil.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+7. Scena restransa, doar obiecte texturate.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb200\sa80\ltrpar{\f5\fs24\i0\b
+4.2. Modelul grafic}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Pipeline-ul grafic urmeaza modelul clasic OpenGL modern:}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+CPU (main.cpp)}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+-> incarcare mesh/texturi (Model3D / Mesh)}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+-> update camera, transformari, animatie, coliziuni}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+-> Pass 1: depthMapShader -> FBO shadow map (din perspectiva soarelui)}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+-> Pass 2: basic.vert / basic.frag -> culoare finala}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+- Phong (ambient + diffuse + specular)}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+- x texturi diffuse / specular}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+- x (1 - shadow) pentru soare}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+- + punct + spot}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+- ceata (optional)}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+-> marcaje lightCube (soare + lampa)}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+-> GLFW swap buffers}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Spatii de coordonate folosite:}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab Model \u8212\'97 pozitia varfului in obiect (matricea model);}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab World \u8212\'97 dupa model;}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab Eye / view \u8212\'97 dupa view = lookAt(...);}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab Clip \u8212\'97 dupa projection (perspectiva);}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab Light space \u8212\'97 pentru umbre: lightProjection * lightView (ortografic pe directia soarelui).}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Matricea normalelor este N = (V * M)^(-T) (prin inverseTranspose), pentru a transforma corect normalele la iluminare.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Functia computeLightSpaceTrMatrix() construieste doar transformarea luminii: lookAt de-a lungul directiei soarelui si ortho pe frustum-ul de umbre. Vizualizarea la tasta M nu muta camera utilizatorului; afiseaza textura depth generata din perspectiva luminii.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb200\sa80\ltrpar{\f5\fs24\i0\b
+4.3. Structuri de date}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Structurile principale folosite in proiect:}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab TreeInstance \u8212\'97 pointer la model, pozitie, yaw, scale, swayPhase pentru instantele de copaci.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab pressedKeys[1024] (main.cpp) \u8212\'97 stare tastatura pentru miscare continua.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab matrici model / view / projection / normalMatrix / lightRotation (main.cpp) \u8212\'97 transformari pe frame.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab FBO + depthMapTexture (main.cpp) \u8212\'97 shadow map 2048 x 2048.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab cottageCenter / cottageHalf (main.cpp) \u8212\'97 AABB pentru coliziunea cu cabana.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb200\sa80\ltrpar{\f5\fs24\i0\b
+4.4. Ierarhia de clase}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Proiectul foloseste namespace-ul gps si o ierarhie usoara, pe componente (nu mostenire adanca):}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+gps::Window}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+- Create / Delete / getWindow / getWindowDimensions}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+gps::Shader}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+- loadShader(vert, frag) / useShaderProgram}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+gps::Camera}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+- getViewMatrix / move / rotate}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+- getPosition / setPosition / getFrontDirection / ...}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+gps::Mesh}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+- vertices, indices, textures}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+- Draw(Shader)}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+gps::Model3D}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+- LoadModel(path[, basePath])}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+- Draw(Shader) \u8212\'97 apeleaza Mesh::Draw pentru fiecare sub-mesh}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+\u8198\'20 \u8198\'20 }{\f5\fs24\i0\b0
+- intern: ReadOBJ, LoadTexture, ReadTextureFromFile}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+main.cpp orchestreaza scena: initializare, input, drawObjects, doua pase de randare.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb240\sa120\ltrpar{\f5\fs28\i0\b
+5. Prezentarea interfetei grafice utilizator / manual de utilizare}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb200\sa80\ltrpar{\f5\fs24\i0\b
+5.1. Compilare si rulare}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Exemplu de rulare (configuratie tipica de laborator):}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar{\f5\fs24\i0\b0
+Linux: }
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+cd project_pg}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+build.bat}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+build\\OpenGL_Project_PG.exe}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Windows powershell:}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+cd project_pg}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+.\\build.bat}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+.\\build\\OpenGL_Project_PG.exe}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Cerinte: MSYS2/MinGW cu pachetele glfw3, glew, glm (aceeasi configuratie ca la laboratoare). Alternativ, proiectul poate fi construit cu CMake pe Linux.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb200\sa80\ltrpar{\f5\fs24\i0\b
+5.2. Controale}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab WASD \u8212\'97 miscare camera pe plan orizontal}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab Mouse \u8212\'97 privire (Euler yaw / pitch)}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab Space / Ctrl \u8212\'97 sus / jos}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab Q / E \u8212\'97 rotatie ceainic}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab R / F \u8212\'97 scalare ceainic}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab Sage\u539\'3fi \u8212\'97 translatare ceainic}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab J / L \u8212\'97 rotatie soare (directia umbrelor)}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab 1 \u8212\'97 solid + smooth}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab 2 \u8212\'97 wireframe}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab 3 \u8212\'97 poligonal (flat shading)}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab 4 \u8212\'97 smooth}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab B \u8212\'97 ceata on/off}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab V \u8212\'97 spot (flashlight) on/off}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab C \u8212\'97 coliziuni on/off}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab M \u8212\'97 afisare shadow depth map}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab Esc \u8212\'97 iesire}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Cursorul este dezactivat (GLFW_CURSOR_DISABLED) pentru control fluid cu mausul [8].}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb200\sa80\ltrpar{\f5\fs24\i0\b
+5.3. Sugestie de demonstrare (aprox. 7 minute)}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+1. Prezentare tema.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+2. Navigare camera (WASD + mouse).}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+3. Transformari pe ceainic.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+4. Lumini: J/L (soare/umbre), apropiere de lampa de pe veranda (punct), V (spot).}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+5. Moduri 1\u8211\'964; texturi pe cabana / sol / ceainic / padure.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+6. Ceata (B), animatie copaci/ciuperci, coliziune cu cabana (C).}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+7. Optional M pentru depth map; concluzii.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb240\sa120\ltrpar{\f5\fs28\i0\b
+6. Concluzii si dezvoltari ulterioare}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Limitari actuale: umbre doar pentru lumina directionala; coliziuni AABB (nu pe mesh); fara PBR / normal mapping activ in shader.}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Dezvoltari ulterioare posibile:}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab soft shadows (PCF);}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab normal mapping pe materiale de padure / cabana;}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab mai multe obiecte animate (usi, fum, fauna);}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab skybox;}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\fi-180\li420\lin420\ltrpar{\f5\fs24\i0\b0
+\u8226\'95}{\f5\fs24\i0\b0
+\tab incarcare scena din fisier de configurare (pozitii / scale pentru TreeInstance).}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb240\sa120\ltrpar{\f5\fs28\i0\b
+7. Referinte}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+Referintele sunt citate in text prin numere intre paranteze drepte, ex. [1], [2].}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+[1] Materiale de laborator si curs SPG / CGIS \u8212\'97 Laboratory work 2\u8211\'9610, 02_Math_RO, 03-Transformari geometrice, 04-Modele 3D, 04-Transformari speciale, 06-Texturare, 07-Shading (folder docs/curs_pg din proiect).}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+[2] Curs SPG \u8212\'97 transformari geometrice si transformari speciale (matrice model/view/projection, Euler, lookAt).}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+[3] Curs SPG \u8212\'97 texturare si shading (Phong: ambient, diffuse, specular; materiale; ceata ca efect de adancime).}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+[4] E. Angel, D. Shreiner \u8212\'97 Interactive Computer Graphics: A Top-Down Approach with Shader-Based OpenGL (capitole despre pipeline, camera, iluminare).}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+[5] J. de Vries \u8212\'97 LearnOpenGL, resurse modele si tutoriale de iluminare / shadere: https://learnopengl.com}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+[6] OpenGL Wiki / LearnOpenGL \u8212\'97 Light casters (directional, point attenuation 1/(Kc+Kl*d+Kq*d^2), spotlight cutoff).}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+[7] Laborator umbre SPG (Laboratory work 9) + bibliografie shadow mapping (Williams, 1978 \u8212\'97 Casting Curved Shadows on Curved Surfaces; variante practice FBO depth).}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+[8] GLFW Documentation \u8212\'97 windowing, input, cursor modes: https://www.glfw.org/docs/latest/}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+[9] GLEW / GLM \u8212\'97 extensii OpenGL si matematica pe matrici/vectori folosite in proiect: https://glm.g-truc.net}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\ltrpar\f5\fs24\i0\b0
+
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}\pard\plain \s0\nowidctlpar\hyphpar0\ltrpar\kerning1\cf0\rtlch\af7\afs24\alang1081\ltrch\hich\af3\afs24\alang1033\dbch\af9\langfe2052\loch\f3\fs24\lang1033\sb0\sa60\ltrpar{\f5\fs24\i0\b0
+[10] Repository proiect: https://github.com/tezla122/project_pg}
+{\hich\af5\afs24\ai0\ab0\dbch\afs24\ai0\ab0\loch\f5\fs24\i0\b0\par}}

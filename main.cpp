@@ -1,5 +1,5 @@
 // =============================================================================
-// project_pg — Photorealistic 3D courtyard presentation (OpenGL / GLFW / GLM)
+// project_pg — Photorealistic cottage in the deep woods (OpenGL / GLFW / GLM)
 // Built on the CGIS lab template. Sections marked:
 //   COURSE / LAB BOILERPLATE  — window, callbacks skeleton, FBO, draw helpers
 //   PROJECT CODE              — scene logic written for this project
@@ -28,6 +28,7 @@
 #include <iostream>
 #include <cmath>
 #include <algorithm>
+#include <vector>
 
 // =============================================================================
 // COURSE / LAB BOILERPLATE — window + shared GL state
@@ -57,15 +58,15 @@ bool showDepthMap = false;
 // PROJECT CODE — camera (Euler yaw/pitch) + input
 // =============================================================================
 gps::Camera myCamera(
-    glm::vec3(0.0f, 2.2f, 6.5f),
-    glm::vec3(0.0f, 1.0f, 0.0f),
+    glm::vec3(0.0f, 2.4f, 10.0f),
+    glm::vec3(0.0f, 1.2f, 0.0f),
     glm::vec3(0.0f, 1.0f, 0.0f));
 
-float cameraSpeed = 0.08f;
+float cameraSpeed = 0.1f;
 bool pressedKeys[1024];
 
-float yaw = 0.0f;     // Euler: yaw=0 looks along -Z (course default forward)
-float pitch = -15.0f; // look slightly down at the courtyard
+float yaw = 0.0f;      // look toward -Z (cottage)
+float pitch = -8.0f;
 float lastX = 512.0f;
 float lastY = 384.0f;
 bool firstMouse = true;
@@ -73,17 +74,17 @@ float mouseSensitivity = 0.1f;
 
 // teapot transform (scale / translate / rotate from keyboard)
 float teapotAngle = 0.0f;
-float teapotScale = 1.0f;
-glm::vec3 teapotPos = glm::vec3(0.0f, 0.0f, 0.0f);
+float teapotScale = 0.85f;
+glm::vec3 teapotPos = glm::vec3(1.6f, 0.0f, 3.2f);
 
 // sun (directional light) angle around Y — drives shadows
-float lightAngle = 35.0f;
+float lightAngle = 40.0f;
 glm::vec3 lightDir = glm::vec3(0.0f, 1.0f, 1.0f);
-glm::vec3 lightColor = glm::vec3(1.0f, 0.95f, 0.85f);
+glm::vec3 lightColor = glm::vec3(1.0f, 0.96f, 0.88f);
 
-// point light (warm local lamp near the stall)
-glm::vec3 pointLightPos = glm::vec3(4.2f, 1.8f, -1.5f);
-glm::vec3 pointLightColor = glm::vec3(1.0f, 0.55f, 0.2f);
+// point light — warm porch lamp near the cottage door
+glm::vec3 pointLightPos = glm::vec3(0.0f, 2.4f, 2.2f);
+glm::vec3 pointLightColor = glm::vec3(1.0f, 0.55f, 0.22f);
 
 // spot light follows the camera (flashlight)
 glm::vec3 spotLightColor = glm::vec3(0.7f, 0.85f, 1.0f);
@@ -93,15 +94,13 @@ bool spotEnabled = true;
 int renderMode = 0;
 
 bool fogEnabled = true;
-float animAngle = 0.0f; // spin for animated globe
+float animTime = 0.0f; // tree sway / presentation motion
 
-// Ground platform: ground.obj is ±10, drawn at scale 1 → surface y = 0, extent ±10
-const float PLATFORM_HALF = 9.0f;
-
-// simple collision: keep camera above ground and outside the textured rock
+// clearing bounds + cottage collision AABB
+const float PLATFORM_HALF = 14.0f;
 bool collisionEnabled = true;
-glm::vec3 obstacleCenter = glm::vec3(-5.0f, 0.4f, 1.0f);
-glm::vec3 obstacleHalf = glm::vec3(0.7f, 0.5f, 0.7f);
+glm::vec3 cottageCenter = glm::vec3(0.0f, 1.5f, -1.5f);
+glm::vec3 cottageHalf = glm::vec3(3.2f, 2.0f, 3.0f);
 
 // timing
 float deltaTime = 0.0f;
@@ -112,14 +111,19 @@ gps::Model3D teapot;
 gps::Model3D ground;
 gps::Model3D lightCube;
 gps::Model3D screenQuad;
-
-// PROJECT CODE — textured scene props only
-gps::Model3D farmhouse;
-gps::Model3D stall;
-gps::Model3D backpack;
-gps::Model3D nanosuit;
-gps::Model3D rock;
-gps::Model3D planet;
+gps::Model3D cottage;
+gps::Model3D pineTall;
+gps::Model3D pineMedium;
+gps::Model3D pineSmall;
+gps::Model3D birch;
+gps::Model3D roundTree;
+gps::Model3D bush;
+gps::Model3D stump;
+gps::Model3D logModel;
+gps::Model3D mossyRock;
+gps::Model3D rockLarge;
+gps::Model3D mushrooms;
+gps::Model3D deadTree;
 
 // shaders
 gps::Shader myBasicShader;
@@ -127,107 +131,106 @@ gps::Shader depthMapShader;
 gps::Shader lightShader;
 gps::Shader screenQuadShader;
 
+struct TreeInstance {
+    gps::Model3D* model;
+    glm::vec3 position;
+    float yawDeg;
+    float scale;
+    float swayPhase;
+};
+
+std::vector<TreeInstance> treeInstances;
+
 // =============================================================================
 // COURSE / LAB BOILERPLATE — GL error helper
 // =============================================================================
 GLenum glCheckError_(const char *file, int line)
 {
-    GLenum errorCode;
-    while ((errorCode = glGetError()) != GL_NO_ERROR) {
-        std::string error;
-        switch (errorCode) {
-            case GL_INVALID_ENUM:                  error = "INVALID_ENUM"; break;
-            case GL_INVALID_VALUE:                 error = "INVALID_VALUE"; break;
-            case GL_INVALID_OPERATION:             error = "INVALID_OPERATION"; break;
-            case GL_OUT_OF_MEMORY:                 error = "OUT_OF_MEMORY"; break;
-            case GL_INVALID_FRAMEBUFFER_OPERATION: error = "INVALID_FRAMEBUFFER_OPERATION"; break;
+    GLenum errorCode; // Holds the next OpenGL error code from the queue
+    while ((errorCode = glGetError()) != GL_NO_ERROR) { // Drain all pending GL errors until the queue is empty
+        std::string error; // Human-readable name for the current error code
+        switch (errorCode) { // Map the numeric GL error to a string label
+            case GL_INVALID_ENUM:                  error = "INVALID_ENUM"; break; // Enum argument was invalid
+            case GL_INVALID_VALUE:                 error = "INVALID_VALUE"; break; // Numeric argument out of range
+            case GL_INVALID_OPERATION:             error = "INVALID_OPERATION"; break; // Operation illegal in current state
+            case GL_OUT_OF_MEMORY:                 error = "OUT_OF_MEMORY"; break; // GL could not allocate memory
+            case GL_INVALID_FRAMEBUFFER_OPERATION: error = "INVALID_FRAMEBUFFER_OPERATION"; break; // Incomplete / wrong FBO use
         }
-        std::cout << error << " | " << file << " (" << line << ")" << std::endl;
+        std::cout << error << " | " << file << " (" << line << ")" << std::endl; // Print error name with source file and line
     }
-    return errorCode;
+    return errorCode; // Return last error (GL_NO_ERROR if the queue was empty / cleared)
 }
 #define glCheckError() glCheckError_(__FILE__, __LINE__)
 
 // =============================================================================
-// PROJECT CODE — simple AABB collision vs the tall rock on the platform
+// PROJECT CODE — keep camera above ground and outside the cottage
 // =============================================================================
 void resolveCameraCollision()
 {
-    if (!collisionEnabled) {
-        return;
+    if (!collisionEnabled) { // Collision toggle off (key C)
+        return; // Do not modify the camera position
     }
 
-    glm::vec3 pos = myCamera.getPosition();
+    glm::vec3 pos = myCamera.getPosition(); // Current eye position in world space
 
-    // stay above the platform surface (y = 0)
-    if (pos.y < 0.4f) {
-        pos.y = 0.4f;
+    if (pos.y < 0.5f) { // Camera sank below the minimum height
+        pos.y = 0.5f; // Clamp so the eye stays above the ground
     }
 
-    // keep the camera roughly over the platform
-    pos.x = std::max(-PLATFORM_HALF, std::min(PLATFORM_HALF, pos.x));
-    pos.z = std::max(-PLATFORM_HALF, std::min(PLATFORM_HALF, pos.z));
+    pos.x = std::max(-PLATFORM_HALF, std::min(PLATFORM_HALF, pos.x)); // Clamp X inside the clearing bounds
+    pos.z = std::max(-PLATFORM_HALF, std::min(PLATFORM_HALF, pos.z)); // Clamp Z inside the clearing bounds
 
-    glm::vec3 minB = obstacleCenter - obstacleHalf;
-    glm::vec3 maxB = obstacleCenter + obstacleHalf;
-    const float radius = 0.35f;
+    glm::vec3 minB = cottageCenter - cottageHalf; // Cottage AABB minimum corner
+    glm::vec3 maxB = cottageCenter + cottageHalf; // Cottage AABB maximum corner
+    const float radius = 0.4f; // Soft radius treated as the camera's collision size
 
-    if (pos.x > minB.x - radius && pos.x < maxB.x + radius &&
-        pos.y > minB.y - radius && pos.y < maxB.y + radius &&
-        pos.z > minB.z - radius && pos.z < maxB.z + radius) {
+    if (pos.x > minB.x - radius && pos.x < maxB.x + radius && // Overlap test on X (AABB expanded by radius)
+        pos.y > minB.y - radius && pos.y < maxB.y + radius && // Overlap test on Y
+        pos.z > minB.z - radius && pos.z < maxB.z + radius) { // Overlap test on Z — inside cottage volume
 
-        float dx = std::min(std::abs(pos.x - (minB.x - radius)), std::abs((maxB.x + radius) - pos.x));
-        float dz = std::min(std::abs(pos.z - (minB.z - radius)), std::abs((maxB.z + radius) - pos.z));
+        float dx = std::min(std::abs(pos.x - (minB.x - radius)), std::abs((maxB.x + radius) - pos.x)); // Penetration depth toward nearer X face
+        float dz = std::min(std::abs(pos.z - (minB.z - radius)), std::abs((maxB.z + radius) - pos.z)); // Penetration depth toward nearer Z face
 
-        if (dx < dz) {
-            if (pos.x < obstacleCenter.x) {
-                pos.x = minB.x - radius;
-            } else {
-                pos.x = maxB.x + radius;
-            }
-        } else {
-            if (pos.z < obstacleCenter.z) {
-                pos.z = minB.z - radius;
-            } else {
-                pos.z = maxB.z + radius;
-            }
+        if (dx < dz) { // Smaller fix is along X — push out left/right
+            pos.x = (pos.x < cottageCenter.x) ? (minB.x - radius) : (maxB.x + radius); // Snap to the nearer vertical side
+        } else { // Smaller fix is along Z — push out front/back
+            pos.z = (pos.z < cottageCenter.z) ? (minB.z - radius) : (maxB.z + radius); // Snap to the nearer depth side
         }
     }
 
-    myCamera.setPosition(pos);
+    myCamera.setPosition(pos); // Apply the corrected position (look direction unchanged)
 }
 
 void applyRenderMode()
 {
-    // 0 solid + smooth, 1 wireframe, 2 polygonal (flat), 3 smooth
-    if (renderMode == 1) {
-        glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-    } else {
-        glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+    if (renderMode == 1) { // Wireframe mode (key 2)
+        glPolygonMode(GL_FRONT_AND_BACK, GL_LINE); // Draw triangle edges only
+    } else { // Solid / flat / smooth modes
+        glPolygonMode(GL_FRONT_AND_BACK, GL_FILL); // Fill triangle faces
     }
 
-    myBasicShader.useShaderProgram();
-    int flat = (renderMode == 2) ? 1 : 0;
-    glUniform1i(glGetUniformLocation(myBasicShader.shaderProgram, "flatShading"), flat);
+    myBasicShader.useShaderProgram(); // Bind the main shading program before setting uniforms
+    int flat = (renderMode == 2) ? 1 : 0; // 1 only for polygonal/flat mode (key 3)
+    glUniform1i(glGetUniformLocation(myBasicShader.shaderProgram, "flatShading"), flat); // Tell basic.frag which normal mode to use
 }
 
 void printControls()
 {
-    std::cout << "\n=== project_pg controls ===\n"
-              << "WASD          move camera\n"
-              << "Mouse         look (Euler yaw/pitch)\n"
-              << "Space/Ctrl    up / down\n"
-              << "Q/E           rotate teapot\n"
-              << "R/F           scale teapot\n"
-              << "Arrows        translate teapot\n"
-              << "J/L           rotate sun (shadows)\n"
-              << "1/2/3/4       solid / wireframe / polygonal / smooth\n"
-              << "B             toggle fog\n"
-              << "V             toggle flashlight (spot)\n"
-              << "C             toggle collision\n"
-              << "M             show shadow depth map\n"
-              << "Esc           quit\n"
-              << "===========================\n\n";
+    std::cout << "\n=== project_pg — Cottage in the Woods ===\n" // Banner header for the controls help
+              << "WASD          move camera\n" // Document camera walk keys
+              << "Mouse         look (Euler yaw/pitch)\n" // Document mouse look
+              << "Space/Ctrl    up / down\n" // Document vertical fly keys
+              << "Q/E           rotate teapot\n" // Document teapot yaw
+              << "R/F           scale teapot\n" // Document teapot scale
+              << "Arrows        translate teapot\n" // Document teapot translation
+              << "J/L           rotate sun (shadows)\n" // Document sun orbit keys
+              << "1/2/3/4       solid / wireframe / polygonal / smooth\n" // Document render modes
+              << "B             toggle fog\n" // Document fog toggle
+              << "V             toggle flashlight (spot)\n" // Document spot toggle
+              << "C             toggle collision\n" // Document collision toggle
+              << "M             show shadow depth map\n" // Document depth-map debug
+              << "Esc           quit\n" // Document quit key
+              << "=========================================\n\n"; // Closing banner
 }
 
 // =============================================================================
@@ -235,129 +238,124 @@ void printControls()
 // =============================================================================
 void windowResizeCallback(GLFWwindow* window, int width, int height)
 {
-    fprintf(stdout, "Window resized! New width: %d , and height: %d\n", width, height);
-    if (height == 0) {
-        height = 1;
+    fprintf(stdout, "Window resized! New width: %d , and height: %d\n", width, height); // Log the new window size
+    if (height == 0) { // Avoid divide-by-zero in the aspect ratio
+        height = 1; // Force a minimum height of 1 pixel
     }
-    myWindow.setWindowDimensions({ width, height });
-    glViewport(0, 0, width, height);
+    myWindow.setWindowDimensions({ width, height }); // Store width/height in the Window wrapper
+    glViewport(0, 0, width, height); // Match the GL viewport to the new framebuffer size
 
-    // PROJECT CODE — keep projection aspect ratio correct
-    myBasicShader.useShaderProgram();
-    projection = glm::perspective(glm::radians(45.0f), (float)width / (float)height, 0.1f, 100.0f);
-    glUniformMatrix4fv(projectionLoc, 1, GL_FALSE, glm::value_ptr(projection));
-    lightShader.useShaderProgram();
-    glUniformMatrix4fv(glGetUniformLocation(lightShader.shaderProgram, "projection"),
-                       1, GL_FALSE, glm::value_ptr(projection));
+    myBasicShader.useShaderProgram(); // Activate the main shader to update its projection
+    projection = glm::perspective(glm::radians(45.0f), (float)width / (float)height, 0.1f, 200.0f); // Rebuild perspective with new aspect
+    glUniformMatrix4fv(projectionLoc, 1, GL_FALSE, glm::value_ptr(projection)); // Upload projection to basic shader
+    lightShader.useShaderProgram(); // Activate the light-marker shader
+    glUniformMatrix4fv(glGetUniformLocation(lightShader.shaderProgram, "projection"), // Find light shader projection uniform
+                       1, GL_FALSE, glm::value_ptr(projection)); // Upload the same projection matrix
 }
 
 void keyboardCallback(GLFWwindow* window, int key, int scancode, int action, int mode)
 {
-    if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
-        glfwSetWindowShouldClose(window, GL_TRUE);
+    if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) { // Esc pressed this frame
+        glfwSetWindowShouldClose(window, GL_TRUE); // Signal the main loop to exit
     }
 
-    // PROJECT CODE — one-shot toggles
-    if (action == GLFW_PRESS) {
-        if (key == GLFW_KEY_1) { renderMode = 0; }
-        if (key == GLFW_KEY_2) { renderMode = 1; }
-        if (key == GLFW_KEY_3) { renderMode = 2; }
-        if (key == GLFW_KEY_4) { renderMode = 3; }
-        if (key == GLFW_KEY_B) { fogEnabled = !fogEnabled; }
-        if (key == GLFW_KEY_V) { spotEnabled = !spotEnabled; }
-        if (key == GLFW_KEY_C) { collisionEnabled = !collisionEnabled; }
-        if (key == GLFW_KEY_M) { showDepthMap = !showDepthMap; }
+    if (action == GLFW_PRESS) { // One-shot toggles / mode changes on key down
+        if (key == GLFW_KEY_1) { renderMode = 0; } // Solid fill + smooth shading
+        if (key == GLFW_KEY_2) { renderMode = 1; } // Wireframe
+        if (key == GLFW_KEY_3) { renderMode = 2; } // Polygonal / flat shading
+        if (key == GLFW_KEY_4) { renderMode = 3; } // Smooth shading (fill)
+        if (key == GLFW_KEY_B) { fogEnabled = !fogEnabled; } // Toggle distance fog
+        if (key == GLFW_KEY_V) { spotEnabled = !spotEnabled; } // Toggle camera flashlight
+        if (key == GLFW_KEY_C) { collisionEnabled = !collisionEnabled; } // Toggle AABB collision
+        if (key == GLFW_KEY_M) { showDepthMap = !showDepthMap; } // Toggle shadow-map debug view
     }
 
-    if (key >= 0 && key < 1024) {
-        if (action == GLFW_PRESS) {
-            pressedKeys[key] = true;
-        } else if (action == GLFW_RELEASE) {
-            pressedKeys[key] = false;
+    if (key >= 0 && key < 1024) { // Valid index into pressedKeys[]
+        if (action == GLFW_PRESS) { // Key went down
+            pressedKeys[key] = true; // Mark held for continuous movement polling
+        } else if (action == GLFW_RELEASE) { // Key went up
+            pressedKeys[key] = false; // Clear held state
         }
     }
 }
 
 void mouseCallback(GLFWwindow* window, double xpos, double ypos)
 {
-    // PROJECT CODE — mouse look updates Euler angles, then Camera::rotate
-    if (firstMouse) {
-        lastX = static_cast<float>(xpos);
-        lastY = static_cast<float>(ypos);
-        firstMouse = false;
+    if (firstMouse) { // First mouse event after cursor capture
+        lastX = static_cast<float>(xpos); // Seed last X so the first delta is zero
+        lastY = static_cast<float>(ypos); // Seed last Y so the first delta is zero
+        firstMouse = false; // Do not seed again on later events
     }
 
-    float xoffset = static_cast<float>(xpos) - lastX;
-    float yoffset = lastY - static_cast<float>(ypos);
-    lastX = static_cast<float>(xpos);
-    lastY = static_cast<float>(ypos);
+    float xoffset = static_cast<float>(xpos) - lastX; // Horizontal mouse delta this event
+    float yoffset = lastY - static_cast<float>(ypos); // Vertical delta (inverted: up mouse → look up)
+    lastX = static_cast<float>(xpos); // Remember current X for the next event
+    lastY = static_cast<float>(ypos); // Remember current Y for the next event
 
-    yaw -= xoffset * mouseSensitivity;
-    pitch += yoffset * mouseSensitivity;
+    yaw -= xoffset * mouseSensitivity; // Apply horizontal look to yaw (left/right)
+    pitch += yoffset * mouseSensitivity; // Apply vertical look to pitch (up/down)
 
-    if (pitch > 89.0f)  pitch = 89.0f;
-    if (pitch < -89.0f) pitch = -89.0f;
+    if (pitch > 89.0f)  pitch = 89.0f; // Clamp pitch so the camera cannot flip over
+    if (pitch < -89.0f) pitch = -89.0f; // Clamp pitch so the camera cannot flip under
 
-    myCamera.rotate(pitch, yaw);
+    myCamera.rotate(pitch, yaw); // Rebuild camera front/right/up from Euler angles
 }
 
 void processMovement()
 {
-    if (pressedKeys[GLFW_KEY_W]) {
-        myCamera.move(gps::MOVE_FORWARD, cameraSpeed);
+    if (pressedKeys[GLFW_KEY_W]) { // W held — walk forward
+        myCamera.move(gps::MOVE_FORWARD, cameraSpeed); // Translate along horizontal front
     }
-    if (pressedKeys[GLFW_KEY_S]) {
-        myCamera.move(gps::MOVE_BACKWARD, cameraSpeed);
+    if (pressedKeys[GLFW_KEY_S]) { // S held — walk backward
+        myCamera.move(gps::MOVE_BACKWARD, cameraSpeed); // Translate opposite to front
     }
-    if (pressedKeys[GLFW_KEY_A]) {
-        myCamera.move(gps::MOVE_LEFT, cameraSpeed);
+    if (pressedKeys[GLFW_KEY_A]) { // A held — strafe left
+        myCamera.move(gps::MOVE_LEFT, cameraSpeed); // Translate along -right
     }
-    if (pressedKeys[GLFW_KEY_D]) {
-        myCamera.move(gps::MOVE_RIGHT, cameraSpeed);
+    if (pressedKeys[GLFW_KEY_D]) { // D held — strafe right
+        myCamera.move(gps::MOVE_RIGHT, cameraSpeed); // Translate along +right
     }
-    // vertical move (translation along world Y)
-    if (pressedKeys[GLFW_KEY_SPACE]) {
-        myCamera.setPosition(myCamera.getPosition() + glm::vec3(0.0f, cameraSpeed, 0.0f));
+    if (pressedKeys[GLFW_KEY_SPACE]) { // Space held — fly up
+        myCamera.setPosition(myCamera.getPosition() + glm::vec3(0.0f, cameraSpeed, 0.0f)); // Add cameraSpeed on world Y
     }
-    if (pressedKeys[GLFW_KEY_LEFT_CONTROL]) {
-        myCamera.setPosition(myCamera.getPosition() - glm::vec3(0.0f, cameraSpeed, 0.0f));
-    }
-
-    // teapot rotation / scale / translation (course: model matrix T * R * S)
-    if (pressedKeys[GLFW_KEY_Q]) {
-        teapotAngle -= 1.0f;
-    }
-    if (pressedKeys[GLFW_KEY_E]) {
-        teapotAngle += 1.0f;
-    }
-    if (pressedKeys[GLFW_KEY_R]) {
-        teapotScale += 0.01f;
-    }
-    if (pressedKeys[GLFW_KEY_F]) {
-        teapotScale = std::max(0.2f, teapotScale - 0.01f);
-    }
-    if (pressedKeys[GLFW_KEY_LEFT]) {
-        teapotPos.x -= 0.05f;
-    }
-    if (pressedKeys[GLFW_KEY_RIGHT]) {
-        teapotPos.x += 0.05f;
-    }
-    if (pressedKeys[GLFW_KEY_UP]) {
-        teapotPos.z -= 0.05f;
-    }
-    if (pressedKeys[GLFW_KEY_DOWN]) {
-        teapotPos.z += 0.05f;
+    if (pressedKeys[GLFW_KEY_LEFT_CONTROL]) { // Ctrl held — fly down
+        myCamera.setPosition(myCamera.getPosition() - glm::vec3(0.0f, cameraSpeed, 0.0f)); // Subtract cameraSpeed on world Y
     }
 
-    // rotate the directional light (and its shadow)
-    if (pressedKeys[GLFW_KEY_J]) {
-        lightAngle -= 1.0f;
+    // teapot rotation / scale / translation
+    if (pressedKeys[GLFW_KEY_Q]) { // Q held — rotate teapot left
+        teapotAngle -= 1.0f; // Decrease yaw degrees
     }
-    if (pressedKeys[GLFW_KEY_L]) {
-        lightAngle += 1.0f;
+    if (pressedKeys[GLFW_KEY_E]) { // E held — rotate teapot right
+        teapotAngle += 1.0f; // Increase yaw degrees
+    }
+    if (pressedKeys[GLFW_KEY_R]) { // R held — enlarge teapot
+        teapotScale += 0.01f; // Increase uniform scale
+    }
+    if (pressedKeys[GLFW_KEY_F]) { // F held — shrink teapot
+        teapotScale = std::max(0.2f, teapotScale - 0.01f); // Decrease scale but never below 0.2
+    }
+    if (pressedKeys[GLFW_KEY_LEFT]) { // Left arrow — move teapot on -X
+        teapotPos.x -= 0.05f; // Shift world X left
+    }
+    if (pressedKeys[GLFW_KEY_RIGHT]) { // Right arrow — move teapot on +X
+        teapotPos.x += 0.05f; // Shift world X right
+    }
+    if (pressedKeys[GLFW_KEY_UP]) { // Up arrow — move teapot on -Z
+        teapotPos.z -= 0.05f; // Shift world Z toward -Z
+    }
+    if (pressedKeys[GLFW_KEY_DOWN]) { // Down arrow — move teapot on +Z
+        teapotPos.z += 0.05f; // Shift world Z toward +Z
     }
 
-    resolveCameraCollision();
+    if (pressedKeys[GLFW_KEY_J]) { // J held — rotate sun clockwise (decrease angle)
+        lightAngle -= 1.0f; // Orbit directional light around Y
+    }
+    if (pressedKeys[GLFW_KEY_L]) { // L held — rotate sun counter-clockwise
+        lightAngle += 1.0f; // Orbit directional light around Y
+    }
+
+    resolveCameraCollision(); // After movement, keep the camera valid vs ground/cottage
 }
 
 // =============================================================================
@@ -365,363 +363,379 @@ void processMovement()
 // =============================================================================
 void initOpenGLWindow()
 {
-    myWindow.Create(1024, 768, "PG Project — Courtyard");
-    glfwSetInputMode(myWindow.getWindow(), GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+    myWindow.Create(1024, 768, "PG Project — Cottage in the Woods"); // Create GLFW window and GL context
+    glfwSetInputMode(myWindow.getWindow(), GLFW_CURSOR, GLFW_CURSOR_DISABLED); // Hide/lock cursor for FPS mouse look
 }
 
 void setWindowCallbacks()
 {
-    glfwSetWindowSizeCallback(myWindow.getWindow(), windowResizeCallback);
-    glfwSetKeyCallback(myWindow.getWindow(), keyboardCallback);
-    glfwSetCursorPosCallback(myWindow.getWindow(), mouseCallback);
+    glfwSetWindowSizeCallback(myWindow.getWindow(), windowResizeCallback); // Register resize handler
+    glfwSetKeyCallback(myWindow.getWindow(), keyboardCallback); // Register keyboard handler
+    glfwSetCursorPosCallback(myWindow.getWindow(), mouseCallback); // Register mouse-move handler
 }
 
 void initOpenGLState()
 {
-    glClearColor(0.55f, 0.65f, 0.75f, 1.0f); // fog-friendly sky tint
-    glViewport(0, 0, myWindow.getWindowDimensions().width, myWindow.getWindowDimensions().height);
-    glEnable(GL_FRAMEBUFFER_SRGB);
-    glEnable(GL_DEPTH_TEST);
-    glDepthFunc(GL_LESS);
-    glEnable(GL_CULL_FACE);
-    glCullFace(GL_BACK);
-    glFrontFace(GL_CCW);
+    glClearColor(0.45f, 0.55f, 0.52f, 1.0f); // Fog-matching clear color (green-grey)
+    glViewport(0, 0, myWindow.getWindowDimensions().width, myWindow.getWindowDimensions().height); // Full-window viewport
+    glEnable(GL_FRAMEBUFFER_SRGB); // Enable sRGB framebuffer conversion for nicer colors
+    glEnable(GL_DEPTH_TEST); // Enable depth buffering so nearer fragments win
+    glDepthFunc(GL_LESS); // Pass fragments with smaller depth values
+    glEnable(GL_CULL_FACE); // Skip drawing back faces for performance
+    glCullFace(GL_BACK); // Cull faces oriented away from the camera
+    glFrontFace(GL_CCW); // Counter-clockwise winding defines front faces
 }
 
 void initModels()
 {
-    teapot.LoadModel("objects/teapot/teapot20segUT.obj", "objects/teapot/");
-    ground.LoadModel("objects/ground/ground.obj", "objects/ground/");
-    lightCube.LoadModel("objects/cube/cube.obj", "objects/cube/");
-    screenQuad.LoadModel("objects/quad/quad.obj", "objects/quad/");
+    teapot.LoadModel("objects/teapot/teapot20segUT.obj", "objects/teapot/"); // Load interactive teapot mesh + textures
+    ground.LoadModel("objects/ground/ground.obj", "objects/ground/"); // Load ground plane mesh + textures
+    lightCube.LoadModel("objects/cube/cube.obj", "objects/cube/"); // Load cube used as light markers
+    screenQuad.LoadModel("objects/quad/quad.obj", "objects/quad/"); // Load fullscreen quad for depth-map debug
 
-    // PROJECT CODE — textured props (lab + LearnOpenGL)
-    farmhouse.LoadModel("objects/farmhouse/Farmhouse.obj", "objects/farmhouse/");
-    stall.LoadModel("objects/stall/stall.obj", "objects/stall/");
-    backpack.LoadModel("objects/backpack/backpack.obj", "objects/backpack/");
-    nanosuit.LoadModel("objects/nanosuit/nanosuit.obj", "objects/nanosuit/");
-    rock.LoadModel("objects/rock/rock.obj", "objects/rock/");
-    planet.LoadModel("objects/planet/planet.obj", "objects/planet/");
+    cottage.LoadModel("objects/cottage/cottage-house.obj", "objects/cottage/"); // Load cottage mesh + textures
+    pineTall.LoadModel("objects/forest/pine_tall.obj", "objects/forest/"); // Load tall pine mesh
+    pineMedium.LoadModel("objects/forest/pine_medium.obj", "objects/forest/"); // Load medium pine mesh
+    pineSmall.LoadModel("objects/forest/pine_small.obj", "objects/forest/"); // Load small pine mesh
+    birch.LoadModel("objects/forest/birch.obj", "objects/forest/"); // Load birch mesh
+    roundTree.LoadModel("objects/forest/round_large.obj", "objects/forest/"); // Load round canopy tree mesh
+    bush.LoadModel("objects/forest/bush.obj", "objects/forest/"); // Load bush mesh
+    stump.LoadModel("objects/forest/stump.obj", "objects/forest/"); // Load stump mesh
+    logModel.LoadModel("objects/forest/log.obj", "objects/forest/"); // Load fallen log mesh
+    mossyRock.LoadModel("objects/forest/rock_mossy.obj", "objects/forest/"); // Load mossy rock mesh
+    rockLarge.LoadModel("objects/forest/rock_large.obj", "objects/forest/"); // Load large rock mesh
+    mushrooms.LoadModel("objects/forest/mushrooms.obj", "objects/forest/"); // Load mushrooms mesh
+    deadTree.LoadModel("objects/forest/dead_tree.obj", "objects/forest/"); // Load dead tree mesh
 
-    // align Euler camera with initial yaw/pitch
-    myCamera.rotate(pitch, yaw);
+    // ring of trees around the cottage clearing
+    treeInstances = { // Place many tree instances around the clearing
+        { &pineTall,   glm::vec3(-8.0f, 0.0f, -6.0f),  15.0f, 1.15f, 0.2f }, // Tall pine instance
+        { &pineTall,   glm::vec3( 8.5f, 0.0f, -5.5f), -20.0f, 1.25f, 1.1f }, // Tall pine instance
+        { &pineTall,   glm::vec3(-10.0f,0.0f,  2.0f),  40.0f, 1.05f, 2.0f }, // Tall pine instance
+        { &pineMedium, glm::vec3( 9.5f, 0.0f,  3.5f), -55.0f, 1.20f, 0.7f }, // Medium pine instance
+        { &pineMedium, glm::vec3(-6.5f, 0.0f,  8.0f),  80.0f, 1.10f, 1.6f }, // Medium pine instance
+        { &pineSmall,  glm::vec3( 5.5f, 0.0f,  8.5f), -10.0f, 1.00f, 0.4f }, // Small pine instance
+        { &birch,      glm::vec3(-4.0f, 0.0f, -9.0f),  25.0f, 1.00f, 1.3f }, // Birch instance
+        { &birch,      glm::vec3( 3.5f, 0.0f, -10.0f),-35.0f, 0.95f, 2.2f }, // Birch instance
+        { &roundTree,  glm::vec3(-11.0f,0.0f, -2.5f),  60.0f, 1.10f, 0.9f }, // Round tree instance
+        { &roundTree,  glm::vec3( 11.0f,0.0f, -1.0f), -70.0f, 1.05f, 1.8f }, // Round tree instance
+        { &deadTree,   glm::vec3(-2.5f, 0.0f,  9.5f), 120.0f, 1.00f, 0.0f }, // Dead tree instance
+        { &pineTall,   glm::vec3( 0.0f, 0.0f,-12.0f),   5.0f, 1.35f, 1.4f }, // Tall pine at back
+        { &pineMedium, glm::vec3(-12.0f,0.0f,  6.5f),  95.0f, 1.15f, 0.5f }, // Medium pine instance
+        { &pineSmall,  glm::vec3( 12.0f,0.0f,  7.0f), -90.0f, 1.05f, 2.5f }, // Small pine instance
+    };
+
+    myCamera.rotate(pitch, yaw); // Apply initial pitch/yaw so start orientation matches globals
 }
 
 void initShaders()
 {
-    myBasicShader.loadShader("shaders/basic.vert", "shaders/basic.frag");
-    depthMapShader.loadShader("shaders/depthMap.vert", "shaders/depthMap.frag");
-    lightShader.loadShader("shaders/lightCube.vert", "shaders/lightCube.frag");
-    screenQuadShader.loadShader("shaders/screenQuad.vert", "shaders/screenQuad.frag");
+    myBasicShader.loadShader("shaders/basic.vert", "shaders/basic.frag"); // Compile/link main Phong + shadow shader
+    depthMapShader.loadShader("shaders/depthMap.vert", "shaders/depthMap.frag"); // Compile/link shadow-pass depth shader
+    lightShader.loadShader("shaders/lightCube.vert", "shaders/lightCube.frag"); // Compile/link light-marker shader
+    screenQuadShader.loadShader("shaders/screenQuad.vert", "shaders/screenQuad.frag"); // Compile/link depth-map debug shader
 }
 
 void initUniforms()
 {
-    myBasicShader.useShaderProgram();
+    myBasicShader.useShaderProgram(); // Bind basic shader before uploading initial uniforms
 
-    model = glm::mat4(1.0f);
-    modelLoc = glGetUniformLocation(myBasicShader.shaderProgram, "model");
-    glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model));
+    model = glm::mat4(1.0f); // Start with an identity model matrix
+    modelLoc = glGetUniformLocation(myBasicShader.shaderProgram, "model"); // Cache location of "model"
+    glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model)); // Upload initial model matrix
 
-    view = myCamera.getViewMatrix();
-    viewLoc = glGetUniformLocation(myBasicShader.shaderProgram, "view");
-    glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view));
+    view = myCamera.getViewMatrix(); // Build view matrix from the current camera
+    viewLoc = glGetUniformLocation(myBasicShader.shaderProgram, "view"); // Cache location of "view"
+    glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view)); // Upload initial view matrix
 
-    normalMatrix = glm::mat3(glm::inverseTranspose(view * model));
-    normalMatrixLoc = glGetUniformLocation(myBasicShader.shaderProgram, "normalMatrix");
+    normalMatrix = glm::mat3(glm::inverseTranspose(view * model)); // Correct normals for non-uniform transforms
+    normalMatrixLoc = glGetUniformLocation(myBasicShader.shaderProgram, "normalMatrix"); // Cache location of "normalMatrix"
 
-    projection = glm::perspective(
-        glm::radians(45.0f),
-        (float)myWindow.getWindowDimensions().width / (float)myWindow.getWindowDimensions().height,
-        0.1f, 100.0f);
-    projectionLoc = glGetUniformLocation(myBasicShader.shaderProgram, "projection");
-    glUniformMatrix4fv(projectionLoc, 1, GL_FALSE, glm::value_ptr(projection));
+    projection = glm::perspective( // Build a perspective projection matrix
+        glm::radians(45.0f), // Vertical FOV of 45 degrees
+        (float)myWindow.getWindowDimensions().width / (float)myWindow.getWindowDimensions().height, // Aspect ratio
+        0.1f, 200.0f); // Near and far clip planes
+    projectionLoc = glGetUniformLocation(myBasicShader.shaderProgram, "projection"); // Cache location of "projection"
+    glUniformMatrix4fv(projectionLoc, 1, GL_FALSE, glm::value_ptr(projection)); // Upload projection matrix
 
-    lightDirLoc = glGetUniformLocation(myBasicShader.shaderProgram, "lightDir");
-    lightColorLoc = glGetUniformLocation(myBasicShader.shaderProgram, "lightColor");
-    glUniform3fv(lightColorLoc, 1, glm::value_ptr(lightColor));
+    lightDirLoc = glGetUniformLocation(myBasicShader.shaderProgram, "lightDir"); // Cache directional light direction location
+    lightColorLoc = glGetUniformLocation(myBasicShader.shaderProgram, "lightColor"); // Cache directional light color location
+    glUniform3fv(lightColorLoc, 1, glm::value_ptr(lightColor)); // Upload sun color (direction is updated each frame)
 
-    // PROJECT CODE — point light attenuation constants
-    glUniform3fv(glGetUniformLocation(myBasicShader.shaderProgram, "pointLightPos"), 1, glm::value_ptr(pointLightPos));
-    glUniform3fv(glGetUniformLocation(myBasicShader.shaderProgram, "pointLightColor"), 1, glm::value_ptr(pointLightColor));
-    glUniform1f(glGetUniformLocation(myBasicShader.shaderProgram, "pointConstant"), 1.0f);
-    glUniform1f(glGetUniformLocation(myBasicShader.shaderProgram, "pointLinear"), 0.14f);
-    glUniform1f(glGetUniformLocation(myBasicShader.shaderProgram, "pointQuadratic"), 0.07f);
+    // porch lamp (point light)
+    glUniform3fv(glGetUniformLocation(myBasicShader.shaderProgram, "pointLightPos"), 1, glm::value_ptr(pointLightPos)); // Upload point-light world position
+    glUniform3fv(glGetUniformLocation(myBasicShader.shaderProgram, "pointLightColor"), 1, glm::value_ptr(pointLightColor)); // Upload point-light RGB
+    glUniform1f(glGetUniformLocation(myBasicShader.shaderProgram, "pointConstant"), 1.0f); // Upload attenuation Kc
+    glUniform1f(glGetUniformLocation(myBasicShader.shaderProgram, "pointLinear"), 0.09f); // Upload attenuation Kl
+    glUniform1f(glGetUniformLocation(myBasicShader.shaderProgram, "pointQuadratic"), 0.032f); // Upload attenuation Kq
 
-    // PROJECT CODE — spot light cone (cosines of 12.5° and 17.5°)
-    glUniform3fv(glGetUniformLocation(myBasicShader.shaderProgram, "spotLightColor"), 1, glm::value_ptr(spotLightColor));
-    glUniform1f(glGetUniformLocation(myBasicShader.shaderProgram, "spotCutoff"), std::cos(glm::radians(12.5f)));
-    glUniform1f(glGetUniformLocation(myBasicShader.shaderProgram, "spotOuterCutoff"), std::cos(glm::radians(17.5f)));
-    glUniform1f(glGetUniformLocation(myBasicShader.shaderProgram, "spotConstant"), 1.0f);
-    glUniform1f(glGetUniformLocation(myBasicShader.shaderProgram, "spotLinear"), 0.09f);
-    glUniform1f(glGetUniformLocation(myBasicShader.shaderProgram, "spotQuadratic"), 0.032f);
+    // spot light (flashlight constants) 
+    glUniform3fv(glGetUniformLocation(myBasicShader.shaderProgram, "spotLightColor"), 1, glm::value_ptr(spotLightColor)); // Upload spot RGB
+    glUniform1f(glGetUniformLocation(myBasicShader.shaderProgram, "spotCutoff"), std::cos(glm::radians(12.5f))); // Inner cone cosine
+    glUniform1f(glGetUniformLocation(myBasicShader.shaderProgram, "spotOuterCutoff"), std::cos(glm::radians(17.5f))); // Outer cone cosine
+    glUniform1f(glGetUniformLocation(myBasicShader.shaderProgram, "spotConstant"), 1.0f); // Spot attenuation Kc
+    glUniform1f(glGetUniformLocation(myBasicShader.shaderProgram, "spotLinear"), 0.09f); // Spot attenuation Kl
+    glUniform1f(glGetUniformLocation(myBasicShader.shaderProgram, "spotQuadratic"), 0.032f); // Spot attenuation Kq
 
-    glUniform3fv(glGetUniformLocation(myBasicShader.shaderProgram, "fogColor"), 1, glm::value_ptr(glm::vec3(0.55f, 0.65f, 0.75f)));
-    glUniform1f(glGetUniformLocation(myBasicShader.shaderProgram, "fogDensity"), 0.045f);
+    // fog
+    glUniform3fv(glGetUniformLocation(myBasicShader.shaderProgram, "fogColor"), 1, glm::value_ptr(glm::vec3(0.45f, 0.55f, 0.52f))); // Upload fog RGB
+    glUniform1f(glGetUniformLocation(myBasicShader.shaderProgram, "fogDensity"), 0.035f); // Upload fog density
 
-    lightShader.useShaderProgram();
-    glUniformMatrix4fv(glGetUniformLocation(lightShader.shaderProgram, "projection"),
-                       1, GL_FALSE, glm::value_ptr(projection));
+    lightShader.useShaderProgram(); // Bind light-marker shader
+    glUniformMatrix4fv(glGetUniformLocation(lightShader.shaderProgram, "projection"), // Find its projection uniform
+                       1, GL_FALSE, glm::value_ptr(projection)); // Share the same projection as the main scene
 }
 
 void initFBO()
 {
-    // COURSE / LAB BOILERPLATE — shadow map FBO (Lab 9)
-    glGenFramebuffers(1, &shadowMapFBO);
+    glGenFramebuffers(1, &shadowMapFBO); // Create an FBO id for the shadow map
 
-    glGenTextures(1, &depthMapTexture);
-    glBindTexture(GL_TEXTURE_2D, depthMapTexture);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT,
-                 SHADOW_WIDTH, SHADOW_HEIGHT, 0,
-                 GL_DEPTH_COMPONENT, GL_FLOAT, NULL);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-    float borderColor[] = { 1.0f, 1.0f, 1.0f, 1.0f };
-    glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, borderColor);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_BORDER);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_BORDER);
+    glGenTextures(1, &depthMapTexture); // Create a 2D texture that will store depths
+    glBindTexture(GL_TEXTURE_2D, depthMapTexture); // Bind it as the active 2D texture
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT, // Allocate depth-only storage
+                 SHADOW_WIDTH, SHADOW_HEIGHT, 0, // Resolution of the shadow map
+                 GL_DEPTH_COMPONENT, GL_FLOAT, NULL); // Float depth, no initial pixel data
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST); // Nearest filtering when minifying
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST); // Nearest filtering when magnifying
+    float borderColor[] = { 1.0f, 1.0f, 1.0f, 1.0f }; // Border depth = 1 → outside map counts as lit
+    glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, borderColor); // Apply border color for clamp-to-border
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_BORDER); // S wrap: use border outside [0,1]
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_BORDER); // T wrap: use border outside [0,1]
 
-    glBindFramebuffer(GL_FRAMEBUFFER, shadowMapFBO);
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT,
-                           GL_TEXTURE_2D, depthMapTexture, 0);
-    glDrawBuffer(GL_NONE);
-    glReadBuffer(GL_NONE);
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    glBindFramebuffer(GL_FRAMEBUFFER, shadowMapFBO); // Make the shadow FBO current
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, // Attach depth texture as the depth buffer
+                           GL_TEXTURE_2D, depthMapTexture, 0); // Level 0 of depthMapTexture
+    glDrawBuffer(GL_NONE); // No color attachment — depth pass only
+    glReadBuffer(GL_NONE); // Disable color reads from this FBO
+    glBindFramebuffer(GL_FRAMEBUFFER, 0); // Return to the default window framebuffer
 }
 
 glm::mat4 computeLightSpaceTrMatrix()
 {
-    // COURSE / LAB BOILERPLATE — orthographic light camera for directional shadows
-    glm::vec3 lightDirWorld = glm::normalize(glm::mat3(lightRotation) * lightDir);
-    glm::vec3 lightPosition = lightDirWorld * 18.0f;
-    glm::mat4 lightView = glm::lookAt(lightPosition, glm::vec3(0.0f, 1.0f, -2.0f), glm::vec3(0.0f, 1.0f, 0.0f));
-    const GLfloat near_plane = 0.1f, far_plane = 45.0f;
-    glm::mat4 lightProjection = glm::ortho(-20.0f, 20.0f, -20.0f, 20.0f, near_plane, far_plane);
-    return lightProjection * lightView;
+    glm::vec3 lightDirWorld = glm::normalize(glm::mat3(lightRotation) * lightDir); // Sun direction after Y rotation
+    glm::vec3 lightPosition = lightDirWorld * 22.0f; // Place a virtual light eye along that direction
+    glm::mat4 lightView = glm::lookAt(lightPosition, glm::vec3(0.0f, 1.0f, -1.0f), glm::vec3(0.0f, 1.0f, 0.0f)); // View from sun toward the scene
+    const GLfloat near_plane = 0.1f, far_plane = 55.0f; // Ortho near/far for the shadow frustum
+    glm::mat4 lightProjection = glm::ortho(-25.0f, 25.0f, -25.0f, 25.0f, near_plane, far_plane); // Orthographic projection (directional light)
+    return lightProjection * lightView; // Combined light-space transform (world → light clip)
 }
 
-// =============================================================================
-// PROJECT CODE — draw one mesh with optional default material textures
-// =============================================================================
 void drawModel(gps::Shader& shader, gps::Model3D& object, const glm::mat4& modelMatrix, bool depthPass)
 {
-    shader.useShaderProgram();
-    glUniformMatrix4fv(glGetUniformLocation(shader.shaderProgram, "model"),
-                       1, GL_FALSE, glm::value_ptr(modelMatrix));
+    shader.useShaderProgram(); // Bind the shader that will draw this object
+    glUniformMatrix4fv(glGetUniformLocation(shader.shaderProgram, "model"), // Find this shader's model uniform
+                       1, GL_FALSE, glm::value_ptr(modelMatrix)); // Upload the object's model matrix
 
-    if (!depthPass) {
-        normalMatrix = glm::mat3(glm::inverseTranspose(view * modelMatrix));
-        glUniformMatrix3fv(normalMatrixLoc, 1, GL_FALSE, glm::value_ptr(normalMatrix));
+    if (!depthPass) { // Color pass needs correct normals for lighting
+        normalMatrix = glm::mat3(glm::inverseTranspose(view * modelMatrix)); // Build normal matrix in eye space
+        glUniformMatrix3fv(normalMatrixLoc, 1, GL_FALSE, glm::value_ptr(normalMatrix)); // Upload normalMatrix to basic shader
     }
 
-    object.Draw(shader);
+    object.Draw(shader); // Issue the mesh draw calls for this model
 }
 
 void drawObjects(gps::Shader& shader, bool depthPass)
 {
-    // =========================================================================
-    // PROJECT CODE — textured props only, on platform y=0 (±10)
-    // =========================================================================
+    // forest floor (lab ground scaled to a wide clearing)
+    glm::mat4 groundModel = glm::mat4(1.0f); // Identity for the ground
+    groundModel = glm::scale(groundModel, glm::vec3(1.6f, 1.0f, 1.6f)); // Widen the ground on XZ
+    drawModel(shader, ground, groundModel, depthPass); // Draw the ground
 
-    glm::mat4 groundModel = glm::mat4(1.0f);
-    drawModel(shader, ground, groundModel, depthPass);
+    // cottage in the clearing
+    glm::mat4 house = glm::mat4(1.0f); // Identity for the cottage
+    house = glm::translate(house, glm::vec3(0.0f, 0.0f, -1.5f)); // Move cottage slightly back on Z
+    house = glm::rotate(house, glm::radians(180.0f), glm::vec3(0.0f, 1.0f, 0.0f)); // Turn cottage 180° around Y
+    house = glm::scale(house, glm::vec3(0.85f)); // Slightly shrink the cottage
+    drawModel(shader, cottage, house, depthPass); // Draw the cottage
 
-    // teapot — minY ≈ -0.49
-    glm::mat4 teapotModel = glm::mat4(1.0f);
-    teapotModel = glm::translate(teapotModel, teapotPos + glm::vec3(0.0f, 0.49f * teapotScale, 0.0f));
-    teapotModel = glm::rotate(teapotModel, glm::radians(teapotAngle), glm::vec3(0.0f, 1.0f, 0.0f));
-    teapotModel = glm::scale(teapotModel, glm::vec3(teapotScale));
-    drawModel(shader, teapot, teapotModel, depthPass);
+    // interactive teapot in front of the cottage
+    glm::mat4 teapotModel = glm::mat4(1.0f); // Identity for the teapot
+    teapotModel = glm::translate(teapotModel, teapotPos + glm::vec3(0.0f, 0.49f * teapotScale, 0.0f)); // Place teapot; lift by half height * scale
+    teapotModel = glm::rotate(teapotModel, glm::radians(teapotAngle), glm::vec3(0.0f, 1.0f, 0.0f)); // Apply user yaw
+    teapotModel = glm::scale(teapotModel, glm::vec3(teapotScale)); // Apply user scale
+    drawModel(shader, teapot, teapotModel, depthPass); // Draw the teapot
 
-    // farmhouse
-    glm::mat4 house = glm::mat4(1.0f);
-    house = glm::translate(house, glm::vec3(0.5f, 0.0f, -5.5f));
-    house = glm::rotate(house, glm::radians(180.0f), glm::vec3(0.0f, 1.0f, 0.0f));
-    house = glm::scale(house, glm::vec3(0.14f));
-    drawModel(shader, farmhouse, house, depthPass);
+    // forest props
+    glm::mat4 bushA = glm::translate(glm::mat4(1.0f), glm::vec3(-3.2f, 0.0f, 1.8f)); // Position first bush
+    bushA = glm::scale(bushA, glm::vec3(1.4f)); // Scale first bush
+    drawModel(shader, bush, bushA, depthPass); // Draw first bush
 
-    // market stall
-    glm::mat4 stallM = glm::mat4(1.0f);
-    stallM = glm::translate(stallM, glm::vec3(5.0f, 0.07f, -2.0f));
-    stallM = glm::rotate(stallM, glm::radians(-90.0f), glm::vec3(0.0f, 1.0f, 0.0f));
-    stallM = glm::scale(stallM, glm::vec3(0.35f));
-    drawModel(shader, stall, stallM, depthPass);
+    glm::mat4 bushB = glm::translate(glm::mat4(1.0f), glm::vec3(3.5f, 0.0f, 1.2f)); // Position second bush
+    bushB = glm::rotate(bushB, glm::radians(50.0f), glm::vec3(0.0f, 1.0f, 0.0f)); // Rotate second bush
+    bushB = glm::scale(bushB, glm::vec3(1.2f)); // Scale second bush
+    drawModel(shader, bush, bushB, depthPass); // Draw second bush
 
-    // nanosuit — feet at minY=-1
-    const float suitScale = 0.9f;
-    glm::mat4 suit = glm::mat4(1.0f);
-    suit = glm::translate(suit, glm::vec3(3.5f, 1.0f * suitScale, 1.5f));
-    suit = glm::rotate(suit, glm::radians(-30.0f), glm::vec3(0.0f, 1.0f, 0.0f));
-    suit = glm::scale(suit, glm::vec3(suitScale));
-    drawModel(shader, nanosuit, suit, depthPass);
+    glm::mat4 stumpM = glm::translate(glm::mat4(1.0f), glm::vec3(-2.2f, 0.0f, 4.0f)); // Position stump
+    drawModel(shader, stump, stumpM, depthPass); // Draw stump
 
-    // backpack — minY≈-1.74
-    const float packScale = 0.22f;
-    glm::mat4 pack = glm::mat4(1.0f);
-    pack = glm::translate(pack, glm::vec3(-1.4f, 1.74f * packScale, 1.5f));
-    pack = glm::rotate(pack, glm::radians(35.0f), glm::vec3(0.0f, 1.0f, 0.0f));
-    pack = glm::scale(pack, glm::vec3(packScale));
-    drawModel(shader, backpack, pack, depthPass);
+    glm::mat4 logM = glm::translate(glm::mat4(1.0f), glm::vec3(2.8f, 0.15f, 4.5f)); // Position fallen log slightly above ground
+    logM = glm::rotate(logM, glm::radians(70.0f), glm::vec3(0.0f, 1.0f, 0.0f)); // Orient the log
+    logM = glm::scale(logM, glm::vec3(1.3f)); // Scale the log
+    drawModel(shader, logModel, logM, depthPass); // Draw the log
 
-    // textured rock (also used for collision)
-    const float rockScale = 0.45f;
-    glm::mat4 rockA = glm::mat4(1.0f);
-    rockA = glm::translate(rockA, glm::vec3(obstacleCenter.x, 0.31f * rockScale, obstacleCenter.z));
-    rockA = glm::scale(rockA, glm::vec3(rockScale));
-    drawModel(shader, rock, rockA, depthPass);
+    glm::mat4 rockA = glm::translate(glm::mat4(1.0f), glm::vec3(-5.0f, 0.0f, 3.0f)); // Position mossy rock
+    rockA = glm::scale(rockA, glm::vec3(1.4f)); // Scale mossy rock
+    drawModel(shader, mossyRock, rockA, depthPass); // Draw mossy rock
 
-    // spinning globe on top of the rock — minY≈-3.38
-    const float globeScale = 0.16f;
-    glm::mat4 globe = glm::mat4(1.0f);
-    globe = glm::translate(globe, glm::vec3(obstacleCenter.x, 0.7f + 3.38f * globeScale, obstacleCenter.z));
-    globe = glm::rotate(globe, glm::radians(animAngle * 0.25f), glm::vec3(0.0f, 1.0f, 0.0f));
-    globe = glm::scale(globe, glm::vec3(globeScale));
-    drawModel(shader, planet, globe, depthPass);
+    glm::mat4 rockB = glm::translate(glm::mat4(1.0f), glm::vec3(6.0f, 0.0f, -3.5f)); // Position large rock
+    rockB = glm::scale(rockB, glm::vec3(1.6f)); // Scale large rock
+    drawModel(shader, rockLarge, rockB, depthPass); // Draw large rock
+
+    // animated mushrooms near the stump
+    float bob = 0.05f * std::sin(animTime * 2.0f); // Vertical bob amplitude from time
+    glm::mat4 mush = glm::translate(glm::mat4(1.0f), glm::vec3(-1.7f, bob, 4.2f)); // Place mushrooms with animated Y
+    mush = glm::scale(mush, glm::vec3(1.8f)); // Scale mushrooms
+    drawModel(shader, mushrooms, mush, depthPass); // Draw mushrooms
+
+    // trees with gentle wind sway (component animation)
+    for (const TreeInstance& t : treeInstances) { // Iterate every placed tree
+        float sway = 2.5f * std::sin(animTime * 1.2f + t.swayPhase); // Per-tree sway angle in degrees
+        glm::mat4 m = glm::mat4(1.0f); // Start identity for this tree
+        m = glm::translate(m, t.position); // Move to instance world position
+        m = glm::rotate(m, glm::radians(t.yawDeg), glm::vec3(0.0f, 1.0f, 0.0f)); // Apply instance yaw
+        m = glm::rotate(m, glm::radians(sway), glm::vec3(0.0f, 0.0f, 1.0f)); // Lean around Z for wind
+        m = glm::scale(m, glm::vec3(t.scale)); // Apply instance scale
+        drawModel(shader, *t.model, m, depthPass); // Draw this tree mesh with the built matrix
+    }
 }
 
 void uploadFrameUniforms()
 {
-    myBasicShader.useShaderProgram();
+    myBasicShader.useShaderProgram(); // Bind basic shader for per-frame uniform updates
 
-    view = myCamera.getViewMatrix();
-    glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view));
+    view = myCamera.getViewMatrix(); // Refresh view from the latest camera pose
+    glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view)); // Upload view matrix
 
-    lightRotation = glm::rotate(glm::mat4(1.0f), glm::radians(lightAngle), glm::vec3(0.0f, 1.0f, 0.0f));
-    glUniform3fv(lightDirLoc, 1,
-        glm::value_ptr(glm::inverseTranspose(glm::mat3(view * lightRotation)) * lightDir));
-    glUniform3fv(lightColorLoc, 1, glm::value_ptr(lightColor));
+    lightRotation = glm::rotate(glm::mat4(1.0f), glm::radians(lightAngle), glm::vec3(0.0f, 1.0f, 0.0f)); // Build sun orbit matrix around Y
+    glUniform3fv(lightDirLoc, 1, // Upload light direction...
+        glm::value_ptr(glm::inverseTranspose(glm::mat3(view * lightRotation)) * lightDir)); // ...transformed into eye space
+    glUniform3fv(lightColorLoc, 1, glm::value_ptr(lightColor)); // Upload sun color each frame
 
-    glUniform3fv(glGetUniformLocation(myBasicShader.shaderProgram, "pointLightPos"),
-                 1, glm::value_ptr(pointLightPos));
+    glUniform3fv(glGetUniformLocation(myBasicShader.shaderProgram, "pointLightPos"), // Find point-light position uniform
+                 1, glm::value_ptr(pointLightPos)); // Re-upload porch lamp position
 
-    // flashlight: origin = camera, direction = camera front
-    glm::vec3 spotPos = myCamera.getPosition();
-    glm::vec3 spotDir = myCamera.getFrontDirection();
-    glm::vec3 spotCol = spotEnabled ? spotLightColor : glm::vec3(0.0f);
-    glUniform3fv(glGetUniformLocation(myBasicShader.shaderProgram, "spotLightPos"), 1, glm::value_ptr(spotPos));
-    glUniform3fv(glGetUniformLocation(myBasicShader.shaderProgram, "spotLightDir"), 1, glm::value_ptr(spotDir));
-    glUniform3fv(glGetUniformLocation(myBasicShader.shaderProgram, "spotLightColor"), 1, glm::value_ptr(spotCol));
+    glm::vec3 spotPos = myCamera.getPosition(); // Flashlight origin = camera eye
+    glm::vec3 spotDir = myCamera.getFrontDirection(); // Flashlight aim = camera look vector
+    glm::vec3 spotCol = spotEnabled ? spotLightColor : glm::vec3(0.0f); // Black color disables spot contribution
+    glUniform3fv(glGetUniformLocation(myBasicShader.shaderProgram, "spotLightPos"), 1, glm::value_ptr(spotPos)); // Upload spot position
+    glUniform3fv(glGetUniformLocation(myBasicShader.shaderProgram, "spotLightDir"), 1, glm::value_ptr(spotDir)); // Upload spot direction
+    glUniform3fv(glGetUniformLocation(myBasicShader.shaderProgram, "spotLightColor"), 1, glm::value_ptr(spotCol)); // Upload spot color (or zero)
 
-    glUniform1i(glGetUniformLocation(myBasicShader.shaderProgram, "fogEnabled"), fogEnabled ? 1 : 0);
+    glUniform1i(glGetUniformLocation(myBasicShader.shaderProgram, "fogEnabled"), fogEnabled ? 1 : 0); // Upload fog on/off flag
 
-    applyRenderMode();
+    applyRenderMode(); // Apply polygon mode + flatShading for the current renderMode
 }
 
 void renderScene()
 {
-    lightRotation = glm::rotate(glm::mat4(1.0f), glm::radians(lightAngle), glm::vec3(0.0f, 1.0f, 0.0f));
-    glm::mat4 lightSpaceTrMatrix = computeLightSpaceTrMatrix();
+    lightRotation = glm::rotate(glm::mat4(1.0f), glm::radians(lightAngle), glm::vec3(0.0f, 1.0f, 0.0f)); // Update sun rotation for this frame
+    glm::mat4 lightSpaceTrMatrix = computeLightSpaceTrMatrix(); // Build light-space matrix for shadow pass
 
-    // --- Pass 1: depth map from the sun (COURSE shadow mapping) ---
-    glViewport(0, 0, SHADOW_WIDTH, SHADOW_HEIGHT);
-    glBindFramebuffer(GL_FRAMEBUFFER, shadowMapFBO);
-    glClear(GL_DEPTH_BUFFER_BIT);
+    glViewport(0, 0, SHADOW_WIDTH, SHADOW_HEIGHT); // Match viewport to shadow-map resolution
+    glBindFramebuffer(GL_FRAMEBUFFER, shadowMapFBO); // Render into the shadow FBO
+    glClear(GL_DEPTH_BUFFER_BIT); // Clear previous frame's depth map
 
-    depthMapShader.useShaderProgram();
-    glUniformMatrix4fv(glGetUniformLocation(depthMapShader.shaderProgram, "lightSpaceTrMatrix"),
-                       1, GL_FALSE, glm::value_ptr(lightSpaceTrMatrix));
-    drawObjects(depthMapShader, true);
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    depthMapShader.useShaderProgram(); // Bind depth-only shader for pass 1
+    glUniformMatrix4fv(glGetUniformLocation(depthMapShader.shaderProgram, "lightSpaceTrMatrix"), // Find light-space uniform
+                       1, GL_FALSE, glm::value_ptr(lightSpaceTrMatrix)); // Upload light-space matrix
+    drawObjects(depthMapShader, true); // Draw whole scene from the light (depthPass = true)
+    glBindFramebuffer(GL_FRAMEBUFFER, 0); // Back to the default framebuffer
 
-    WindowDimensions dim = myWindow.getWindowDimensions();
+    WindowDimensions dim = myWindow.getWindowDimensions(); // Read current window size for the color pass
 
-    if (showDepthMap) {
-        // COURSE — debug view of the shadow map
-        glViewport(0, 0, dim.width, dim.height);
-        glClear(GL_COLOR_BUFFER_BIT);
-        screenQuadShader.useShaderProgram();
-        glActiveTexture(GL_TEXTURE0);
-        glBindTexture(GL_TEXTURE_2D, depthMapTexture);
-        glUniform1i(glGetUniformLocation(screenQuadShader.shaderProgram, "depthMap"), 0);
-        glDisable(GL_DEPTH_TEST);
-        screenQuad.Draw(screenQuadShader);
-        glEnable(GL_DEPTH_TEST);
-        return;
+    if (showDepthMap) { // Debug mode: visualize the shadow map (key M)
+        glViewport(0, 0, dim.width, dim.height); // Full window viewport
+        glClear(GL_COLOR_BUFFER_BIT); // Clear color only
+        screenQuadShader.useShaderProgram(); // Bind screen-quad shader
+        glActiveTexture(GL_TEXTURE0); // Use texture unit 0
+        glBindTexture(GL_TEXTURE_2D, depthMapTexture); // Bind the depth texture
+        glUniform1i(glGetUniformLocation(screenQuadShader.shaderProgram, "depthMap"), 0); // Sampler reads unit 0
+        glDisable(GL_DEPTH_TEST); // 2D overlay does not need depth testing
+        screenQuad.Draw(screenQuadShader); // Draw the fullscreen quad
+        glEnable(GL_DEPTH_TEST); // Restore depth testing for later frames
+        return; // Skip the normal lit scene this frame
     }
 
-    // --- Pass 2: shaded scene ---
-    glViewport(0, 0, dim.width, dim.height);
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    glViewport(0, 0, dim.width, dim.height); // Full window for the shaded scene
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); // Clear color and depth for pass 2
 
-    uploadFrameUniforms();
+    uploadFrameUniforms(); // Refresh view, lights, fog, render mode
 
-    myBasicShader.useShaderProgram();
-    glUniformMatrix4fv(glGetUniformLocation(myBasicShader.shaderProgram, "lightSpaceTrMatrix"),
-                       1, GL_FALSE, glm::value_ptr(lightSpaceTrMatrix));
-    glActiveTexture(GL_TEXTURE3);
-    glBindTexture(GL_TEXTURE_2D, depthMapTexture);
-    glUniform1i(glGetUniformLocation(myBasicShader.shaderProgram, "shadowMap"), 3);
+    myBasicShader.useShaderProgram(); // Bind main shading program
+    glUniformMatrix4fv(glGetUniformLocation(myBasicShader.shaderProgram, "lightSpaceTrMatrix"), // Find light-space uniform on basic
+                       1, GL_FALSE, glm::value_ptr(lightSpaceTrMatrix)); // Needed to sample shadows in basic.frag
+    glActiveTexture(GL_TEXTURE3); // Bind shadow map on texture unit 3
+    glBindTexture(GL_TEXTURE_2D, depthMapTexture); // Attach the depth texture
+    glUniform1i(glGetUniformLocation(myBasicShader.shaderProgram, "shadowMap"), 3); // Sampler shadowMap → unit 3
 
-    drawObjects(myBasicShader, false);
+    drawObjects(myBasicShader, false); // Draw the lit/textured scene (depthPass = false)
 
-    // light markers (sun + point lantern)
-    lightShader.useShaderProgram();
-    glUniformMatrix4fv(glGetUniformLocation(lightShader.shaderProgram, "view"),
-                       1, GL_FALSE, glm::value_ptr(view));
+    lightShader.useShaderProgram(); // Bind shader for light marker cubes
+    glUniformMatrix4fv(glGetUniformLocation(lightShader.shaderProgram, "view"), // Find light shader view uniform
+                       1, GL_FALSE, glm::value_ptr(view)); // Upload current camera view
 
-    // sun marker
-    glm::mat4 sunModel = lightRotation;
-    sunModel = glm::translate(sunModel, 6.0f * lightDir);
-    sunModel = glm::scale(sunModel, glm::vec3(0.15f));
-    glUniformMatrix4fv(glGetUniformLocation(lightShader.shaderProgram, "model"),
-                       1, GL_FALSE, glm::value_ptr(sunModel));
-    glUniform3fv(glGetUniformLocation(lightShader.shaderProgram, "markerColor"),
-                 1, glm::value_ptr(glm::vec3(1.0f, 0.95f, 0.6f)));
-    lightCube.Draw(lightShader);
+    glm::mat4 sunModel = lightRotation; // Start sun marker from the sun orbit matrix
+    sunModel = glm::translate(sunModel, 8.0f * lightDir); // Offset along the (unrotated) light direction
+    sunModel = glm::scale(sunModel, glm::vec3(0.18f)); // Small cube for the sun marker
+    glUniformMatrix4fv(glGetUniformLocation(lightShader.shaderProgram, "model"), // Find model uniform
+                       1, GL_FALSE, glm::value_ptr(sunModel)); // Upload sun marker model
+    glUniform3fv(glGetUniformLocation(lightShader.shaderProgram, "markerColor"), // Find marker color uniform
+                 1, glm::value_ptr(glm::vec3(1.0f, 0.95f, 0.6f))); // Warm yellow sun color
+    lightCube.Draw(lightShader); // Draw the sun marker cube
 
-    // point light marker
-    glm::mat4 lampModel = glm::translate(glm::mat4(1.0f), pointLightPos);
-    lampModel = glm::scale(lampModel, glm::vec3(0.12f));
-    glUniformMatrix4fv(glGetUniformLocation(lightShader.shaderProgram, "model"),
-                       1, GL_FALSE, glm::value_ptr(lampModel));
-    glUniform3fv(glGetUniformLocation(lightShader.shaderProgram, "markerColor"),
-                 1, glm::value_ptr(pointLightColor));
-    lightCube.Draw(lightShader);
+    glm::mat4 lampModel = glm::translate(glm::mat4(1.0f), pointLightPos); // Place lamp marker at point-light position
+    lampModel = glm::scale(lampModel, glm::vec3(0.12f)); // Smaller cube for the porch lamp
+    glUniformMatrix4fv(glGetUniformLocation(lightShader.shaderProgram, "model"), // Find model uniform again
+                       1, GL_FALSE, glm::value_ptr(lampModel)); // Upload lamp marker model
+    glUniform3fv(glGetUniformLocation(lightShader.shaderProgram, "markerColor"), // Find marker color uniform
+                 1, glm::value_ptr(pointLightColor)); // Use the same warm orange as the point light
+    lightCube.Draw(lightShader); // Draw the porch-lamp marker cube
 }
 
 void cleanup()
 {
-    glDeleteTextures(1, &depthMapTexture);
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
-    glDeleteFramebuffers(1, &shadowMapFBO);
-    myWindow.Delete();
+    glDeleteTextures(1, &depthMapTexture); // Free the shadow depth texture
+    glBindFramebuffer(GL_FRAMEBUFFER, 0); // Ensure we are not bound to the shadow FBO
+    glDeleteFramebuffers(1, &shadowMapFBO); // Free the shadow FBO
+    myWindow.Delete(); // Destroy the GLFW window / context
 }
 
 int main(int argc, const char* argv[])
 {
-    try {
-        initOpenGLWindow();
-    } catch (const std::exception& e) {
-        std::cerr << e.what() << std::endl;
-        return EXIT_FAILURE;
+    try { // Window creation can throw on GLFW/GL failure
+        initOpenGLWindow(); // Create window + GL context
+    } catch (const std::exception& e) { // Catch init failures
+        std::cerr << e.what() << std::endl; // Print the error message
+        return EXIT_FAILURE; // Exit with failure code
     }
 
-    initOpenGLState();
-    initModels();
-    initShaders();
-    initUniforms();
-    initFBO();
-    setWindowCallbacks();
-    printControls();
+    initOpenGLState(); // Set clear color, depth test, culling, etc.
+    initModels(); // Load all OBJ models and tree instances
+    initShaders(); // Compile and link all shader programs
+    initUniforms(); // Upload initial uniforms that do not change every frame
+    initFBO(); // Create the shadow-map framebuffer
+    setWindowCallbacks(); // Hook resize / keyboard / mouse callbacks
+    printControls(); // Print the keybinding help text
 
-    glCheckError();
+    glCheckError(); // Report any GL errors from initialization
 
-    while (!glfwWindowShouldClose(myWindow.getWindow())) {
-        float currentFrame = static_cast<float>(glfwGetTime());
-        deltaTime = currentFrame - lastFrame;
-        lastFrame = currentFrame;
+    while (!glfwWindowShouldClose(myWindow.getWindow())) { // Main loop until Esc / window close
+        float currentFrame = static_cast<float>(glfwGetTime()); // Current time in seconds
+        deltaTime = currentFrame - lastFrame; // Seconds since previous frame
+        lastFrame = currentFrame; // Store for next frame's delta
 
-        // PROJECT CODE — globe spin
-        animAngle += 40.0f * deltaTime;
+        animTime += deltaTime; // Advance animation time (trees, mushrooms)
+        // slow automatic sun drift for presentation
+        lightAngle += 4.0f * deltaTime; // Slowly orbit the sun each frame
 
-        processMovement();
-        renderScene();
+        processMovement(); // Apply held keys (camera, teapot, sun, collision)
+        renderScene(); // Shadow pass + shaded scene (or depth debug)
 
-        glfwPollEvents();
-        glfwSwapBuffers(myWindow.getWindow());
-        glCheckError();
+        glfwPollEvents(); // Process OS/input events (fills callbacks)
+        glfwSwapBuffers(myWindow.getWindow()); // Present the rendered frame
+        glCheckError(); // Catch GL errors after the frame
     }
 
-    cleanup();
-    return EXIT_SUCCESS;
+    cleanup(); // Free GL resources and destroy the window
+    return EXIT_SUCCESS; // Normal exit
 }
