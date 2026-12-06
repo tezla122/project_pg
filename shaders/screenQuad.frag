@@ -1,7 +1,5 @@
 #version 410 core
 
-// COURSE / LAB BOILERPLATE — show the shadow depth map (key M)
-
 in vec2 fTexCoords;
 out vec4 fColor;
 

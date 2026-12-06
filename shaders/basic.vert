@@ -1,10 +1,5 @@
 #version 410 core
 
-// =========================================================================
-// COURSE / LAB BOILERPLATE — standard MVP vertex shader + light-space pos
-// (Laboratory work on shadow mapping / texturing)
-// =========================================================================
-
 layout(location=0) in vec3 vPosition;
 layout(location=1) in vec3 vNormal;
 layout(location=2) in vec2 vTexCoords;
