@@ -1,0 +1,396 @@
+================================================================================
+PROJECT EXPLANATIONS
+================================================================================
+
+This document explains how parts of the project work and which algorithms / math
+they use. It is separate from DOCUMENTATIE.md.
+
+
+================================================================================
+CAMERA (Camera.cpp / Camera.hpp)
+================================================================================
+
+The camera is a first-person style viewer: it stores a position in the world and
+three orthonormal direction vectors (front, right, up). Those vectors form a
+local coordinate basis for the camera. Movement and looking around update that
+basis; the view matrix is built from it every frame.
+
+
+--------------------------------------------------------------------------------
+What the class stores
+--------------------------------------------------------------------------------
+
+  cameraPosition         Eye location in world space
+  cameraTarget           Point the camera looks at (position + front)
+  cameraFrontDirection   Where the camera is facing (unit vector)
+  cameraRightDirection   Camera's local +X (unit vector)
+  cameraUpDirection      Camera's local +Y (unit vector)
+
+Movement directions are an enum:
+  MOVE_FORWARD, MOVE_BACKWARD, MOVE_RIGHT, MOVE_LEFT
+
+
+--------------------------------------------------------------------------------
+1. Constructor — building the camera basis
+--------------------------------------------------------------------------------
+
+Algorithm: orthonormal basis from look direction (right-handed)
+
+Given eye P, target T, and world up (0, 1, 0):
+
+  1. Front
+       f = normalize(T - P)
+
+  2. Right  (cross product of front and world up)
+       r = normalize(f x (0,1,0))
+
+  3. Up  (cross product of right and front, so the three axes stay perpendicular)
+       u = normalize(r x f)
+
+This is the standard right-handed camera frame used in OpenGL-style look-at
+cameras. Cross products guarantee that front, right, and up are mutually
+perpendicular (an orthonormal triad after normalization).
+
+
+--------------------------------------------------------------------------------
+2. getViewMatrix() — view transform
+--------------------------------------------------------------------------------
+
+Algorithm: Look-At matrix
+
+  view = lookAt(eye, center, up)
+
+Implemented as:
+
+  glm::lookAt(cameraPosition,
+              cameraPosition + cameraFrontDirection,
+              cameraUpDirection);
+
+lookAt builds the matrix that transforms world coordinates into camera (eye)
+space:
+
+  Eye     = camera position
+  Center  = point along the front direction
+  Up      = camera's up vector
+
+Internally this is equivalent to placing the camera's basis in the rows/columns
+of a rotation and translating by -eye. Every object is then drawn relative to
+the camera.
+
+
+--------------------------------------------------------------------------------
+3. move() — walking on the ground plane
+--------------------------------------------------------------------------------
+
+Algorithm: planar translation along projected front / right
+
+Formula used in the project comments:
+
+  P_new = P_old ± speed * d
+
+where d is either the horizontal front or the horizontal right.
+
+Important detail: the camera may be looking slightly up or down, but WASD
+movement should NOT fly along the look vector. So:
+
+  1. Take cameraFrontDirection and zero its Y component
+     → project onto the XZ (horizontal) plane.
+
+  2. Renormalize if the length is non-zero
+     (avoids dividing by zero when looking straight up/down).
+
+  3. Rebuild horizontal right as:
+       r_xz = normalize(f_xz x (0,1,0))
+
+  4. Switch on direction:
+       - Forward / backward → add / subtract  front * speed
+       - Right / left       → add / subtract  right * speed
+
+  5. Update cameraTarget = position + front so look-at stays consistent.
+
+Vertical motion (fly up/down) is handled outside this function in main.cpp via
+setPosition, not in move().
+
+
+--------------------------------------------------------------------------------
+4. rotate() — mouse look with Euler angles
+--------------------------------------------------------------------------------
+
+Algorithm: yaw–pitch Euler rotation of the default forward vector
+
+Looking around is done with two angles:
+
+  Yaw    — rotation around world Y (left / right)
+  Pitch  — rotation around local/world X (up / down)
+
+Composition used in code:
+
+  R = Ry(yaw) * Rx(pitch)
+
+Steps:
+
+  1. Build yawMatrix   = rotation around (0, 1, 0) by yaw degrees
+                         (converted to radians).
+
+  2. Build pitchMatrix = rotation around (1, 0, 0) by pitch degrees.
+
+  3. Multiply: eulerMatrix = yawMatrix * pitchMatrix
+     (yaw applied after pitch in the product order used here).
+
+  4. Rotate the default OpenGL forward (0, 0, -1) by that matrix to get the
+     new front direction.
+
+  5. Rebuild right and up with the same cross-product basis as in the
+     constructor.
+
+  6. Update cameraTarget.
+
+This is a classic FPS mouse-look approach: absolute pitch/yaw angles (usually
+accumulated in main.cpp) drive the orientation, rather than incremental delta
+rotations each frame inside Camera.
+
+Why start from (0, 0, -1)?
+  In OpenGL's default camera convention, the camera looks down the negative Z
+  axis. Applying yaw/pitch to that vector aims the camera in world space.
+
+
+--------------------------------------------------------------------------------
+5. Getters / setPosition()
+--------------------------------------------------------------------------------
+
+Simple accessors for scene logic (spotlight attached to the camera, presentation
+mode, collision resolution, rain, etc.).
+
+setPosition moves the eye and keeps the target aligned:
+
+  target = position + front
+
+Collision code in main.cpp typically reads position, adjusts it, then calls
+setPosition so the camera stays outside solid geometry without changing look
+direction.
+
+
+--------------------------------------------------------------------------------
+How this ties into the rest of the project
+--------------------------------------------------------------------------------
+
+In main.cpp:
+
+  - Keyboard WASD calls move(...).
+  - Mouse motion updates pitch/yaw and calls rotate(pitch, yaw).
+  - Each frame, getViewMatrix() feeds the shader's view uniform.
+  - Spot light position/direction often follow getPosition() /
+    getFrontDirection().
+
+
+--------------------------------------------------------------------------------
+Algorithms summary (Camera)
+--------------------------------------------------------------------------------
+
+  Constructor     Orthonormal RHS basis via cross products
+  View matrix     Look-At (glm::lookAt)
+  Movement        Horizontal plane projection + translation along front/right
+  Looking         Euler yaw–pitch (Ry * Rx) applied to default forward (-Z)
+  Basis rebuild   r = f x up_world ,  u = r x f
+
+
+================================================================================
+BASIC FRAGMENT SHADER (shaders/basic.frag)
+================================================================================
+
+This is the main material/lighting shader. For every covered pixel it:
+
+  1. Picks a surface normal (smooth or flat)
+  2. Evaluates directional + point + spot Phong lighting
+  3. Multiplies by diffuse/specular textures
+  4. Optionally blends distance fog
+  5. Writes the final RGBA color
+
+
+--------------------------------------------------------------------------------
+Inputs, outputs, uniforms (top of file)
+--------------------------------------------------------------------------------
+
+  #version 410 core
+      Requires GLSL 4.10 and the OpenGL core profile.
+
+  in vec3 fNormal
+      Interpolated normal from the vertex shader (eye space).
+
+  in vec4 fPosEye
+      Fragment position in eye/camera space.
+
+  in vec3 fPosWorld
+      Fragment position in world space (available if needed elsewhere).
+
+  in vec2 fTexCoords
+      Interpolated UV coordinates for texture sampling.
+
+  in vec4 fragPosLightSpace
+      Fragment position in the light's clip space (used for shadow mapping).
+
+  out vec4 fColor
+      Final color written to the framebuffer.
+
+  uniform mat4 view
+      Camera view matrix: world → eye space.
+
+  uniform vec3 lightDir / lightColor
+      Directional "sun" light. lightDir is already in eye space from the CPU.
+
+  uniform vec3 pointLightPos / pointLightColor
+  uniform float pointConstant / pointLinear / pointQuadratic
+      Local bulb: world position, color, and attenuation coefficients
+      att = 1 / (Kc + Kl*d + Kq*d^2).
+
+  uniform vec3 spotLightPos / spotLightDir / spotLightColor
+  uniform float spotCutoff / spotOuterCutoff
+  uniform float spotConstant / spotLinear / spotQuadratic
+      Camera flashlight: world position/direction, color, cone cosines
+      (inner/outer), and distance attenuation.
+
+  uniform sampler2D diffuseTexture
+      Albedo / base-color map.
+
+  uniform sampler2D specularTexture
+      Specular-strength map.
+
+  uniform sampler2D shadowMap
+      Depth texture rendered from the light's point of view.
+
+  uniform int flatShading
+      1 = polygonal (per-face) normals; 0 = smooth interpolated normals.
+
+  uniform int fogEnabled / vec3 fogColor / float fogDensity
+      Toggle, color, and thickness of exponential distance fog.
+
+  float ambientStrength = 0.15
+  float specularStrength = 0.5
+  float shininess = 32.0
+      Fixed Phong material scales used by all three lights.
+
+
+--------------------------------------------------------------------------------
+1. computeShadow() — shadow-map depth test
+--------------------------------------------------------------------------------
+
+Algorithm: projective shadow map compare (Lab 9 style)
+
+  1. Perspective-divide light-space position:
+       ndc = fragPosLightSpace.xyz / fragPosLightSpace.w
+
+  2. If ndc.z > 1 → beyond the light's far plane → return 0 (lit).
+
+  3. Remap NDC [-1,1] to texture space [0,1]:
+       uvDepth = ndc * 0.5 + 0.5
+
+  4. Sample closestDepth = shadowMap(uv).r
+     currentDepth = uvDepth.z
+
+  5. With a small bias (0.005) to reduce shadow acne:
+       return (currentDepth - bias > closestDepth) ? 1 : 0
+
+Result: 1.0 = in shadow, 0.0 = lit by the directional light.
+
+
+--------------------------------------------------------------------------------
+2. getNormalEye() — smooth vs flat normals
+--------------------------------------------------------------------------------
+
+  If flatShading == 1:
+    Rebuild a constant face normal from screen-space derivatives of the
+    eye-space position:
+      N = normalize( dFdx(P) × dFdy(P) )
+    That is polygonal / flat shading (one normal per triangle face).
+
+  Else:
+    Use the interpolated vertex normal: normalize(fNormal).
+
+
+--------------------------------------------------------------------------------
+3. computeDirectionalLight() — sun Phong + shadows
+--------------------------------------------------------------------------------
+
+Algorithm: Phong (ambient + Lambertian diffuse + Phong specular)
+
+  L = normalize(lightDir)
+  ambient  = ambientStrength * lightColor
+  diffuse  = max(N·L, 0) * lightColor
+  R        = reflect(-L, N)
+  specular = specularStrength * (max(V·R, 0)^shininess) * lightColor
+  shadow   = computeShadow()
+
+  return ambient + (1 - shadow) * (diffuse + specular)
+
+Ambient stays on in shadow; diffuse and specular are removed when shadowed.
+
+
+--------------------------------------------------------------------------------
+4. computePointLight() — local bulb with attenuation
+--------------------------------------------------------------------------------
+
+  1. Transform pointLightPos to eye space with the view matrix.
+  2. L = normalize(lightPosEye - fPosEye)
+  3. d = |lightPosEye - fPosEye|
+  4. att = 1 / (Kc + Kl*d + Kq*d^2)
+  5. Same Phong ambient/diffuse/specular as the sun, using pointLightColor.
+  6. Multiply the sum by att.
+
+No shadow map is applied to the point light.
+
+
+--------------------------------------------------------------------------------
+5. computeSpotLight() — flashlight cone
+--------------------------------------------------------------------------------
+
+Same attenuated Phong as the point light, plus a soft cone mask:
+
+  1. Transform spot position to eye space; rotate spot direction with mat3(view).
+  2. Compute distance attenuation as above.
+  3. theta = cos(angle between fragment→light and -spotDir)
+  4. Soft edge:
+       intensity = clamp( (theta - outer) / (inner - outer) , 0, 1 )
+     (epsilon floored with max(..., 0.001) to avoid divide-by-zero).
+  5. return (ambient + diffuse + specular) * attenuation * intensity
+
+
+--------------------------------------------------------------------------------
+6. computeFogFactor() — squared exponential fog
+--------------------------------------------------------------------------------
+
+  dist = |fPosEye|
+  factor = exp( -(dist * fogDensity)^2 )
+
+factor ≈ 1 near the camera (clear) and → 0 with distance (full fog).
+
+
+--------------------------------------------------------------------------------
+7. main() — combine everything
+--------------------------------------------------------------------------------
+
+  1. normalEye = getNormalEye()
+  2. viewDirN  = normalize(-fPosEye)   // toward the camera
+  3. lighting  = directional + point + spot
+  4. Sample diffuseColor and specularColor from textures at fTexCoords
+  5. color = min(lighting * diffuse + lighting * 0.2 * specular, 1)
+  6. If fogEnabled: color = mix(fogColor, color, fogFactor)
+  7. fColor = vec4(color, 1)
+
+
+--------------------------------------------------------------------------------
+Algorithms summary (basic.frag)
+--------------------------------------------------------------------------------
+
+  Shadowing       Projective depth compare vs shadowMap (+ bias)
+  Normals         Smooth interpolate OR flat via dFdx×dFdy
+  Directional     Phong + shadow mask on diffuse/specular
+  Point light     Phong × 1/(Kc+Kl*d+Kq*d²)
+  Spot light      Point light × soft cone intensity
+  Fog             Squared exponential mix with fogColor
+  Texturing       Diffuse albedo + weak specular-map tint
+
+
+================================================================================
+More modules (collision, rain, presentation camera, etc.) can be added
+below as needed.
+================================================================================

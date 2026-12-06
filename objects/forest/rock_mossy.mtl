@@ -1,0 +1,25 @@
+# Blender 5.2.1 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl Moss
+Ns 22.499992
+Ka 1.000000 1.000000 1.000000
+Kd 0.208637 0.323143 0.102242
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd rock_mossy_Moss.png
+
+newmtl Rock
+Ns 22.499992
+Ka 1.000000 1.000000 1.000000
+Kd 0.396755 0.386429 0.341914
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd rock_mossy_Rock.png
+

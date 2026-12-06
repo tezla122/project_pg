@@ -1,0 +1,9 @@
+Asset credits (files actually used by the project):
+
+Lab / CGIS resources:
+- teapot, ground, cube, quad: CGIS laboratory resources
+- teapot textures bricks2.jpg / bricks2_spec.jpg: laboratory texturing set
+
+Scene assets:
+- cottage-house: https://grab3d.com/models/buildings/cottage-house/
+- forest kit props (pine, birch, bush, stump, log, rocks, mushrooms, dead_tree): see objects/forest/LICENSE_CC0.txt

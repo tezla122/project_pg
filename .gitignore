@@ -1,0 +1,10 @@
+build/
+_downloads/
+*.exe
+.DS_Store
+*.log
+
+DOCUMENTATIE_PROIECT.html
+
+.~lock.*
+**/.~lock.*

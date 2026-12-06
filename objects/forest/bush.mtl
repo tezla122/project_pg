@@ -1,0 +1,25 @@
+# Blender 5.2.1 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl Leaf
+Ns 22.499992
+Ka 1.000000 1.000000 1.000000
+Kd 0.181164 0.332452 0.177888
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd bush_Leaf.png
+
+newmtl LeafLight
+Ns 22.499992
+Ka 1.000000 1.000000 1.000000
+Kd 0.274677 0.434154 0.212231
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd bush_LeafLight.png
+
